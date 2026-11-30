@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API and pricing | Protocolis</title>
+<meta name="description" content="Send a web task in plain words, get back the result, checked on the page itself. $0.10 for a finished task; a task that does not finish costs nothing. Teams, keys and limits explained.">
+<link rel="canonical" href="https://protocolis.co/api/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Protocolis"><meta property="og:url" content="https://protocolis.co/api/">
+<meta property="og:title" content="Protocolis API and pricing"><meta property="og:description" content="Send a web task in plain words, get back the result, checked on the page itself. $0.10 for a finished task; a task that does not finish costs nothing.">
+<meta property="og:image" content="https://protocolis.co/media/og-card-v2.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../glyph.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0e0e0e;--bg-2:#161616;--fg:#ece8df;--fg-2:#c3beb2;--dim:#8c887f;--rule:rgba(236,232,223,.14);--accent:#c9a061;--accent-ink:#0e0e0e}
+@media (prefers-color-scheme:light){:root{--bg:#eef0f3;--bg-2:#ffffff;--fg:#17191d;--fg-2:#45474c;--dim:#646a73;--rule:rgba(23,30,45,.13);--accent:#8f6a2c;--accent-ink:#ffffff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg-2);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:880px;margin:0 auto;padding:1.4rem 1.25rem}
+header a.home{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em;color:var(--fg);text-decoration:none;font-size:1.05rem}
+header nav{display:flex;gap:1.1rem;flex-wrap:wrap;font:500 .78rem "JetBrains Mono",monospace;text-transform:lowercase}
+header nav a{color:var(--dim);text-decoration:none}header nav a:hover{color:var(--fg)}
+main{max-width:880px;margin:0 auto;padding:1rem 1.25rem 6rem}
+h1{font:600 clamp(1.9rem,4.6vw,2.9rem)/1.12 "Cinzel",serif;color:var(--fg);margin:2.2rem 0 1rem;letter-spacing:.01em}
+h2{font:600 1.35rem/1.25 "Cinzel",serif;color:var(--fg);margin:3.4rem 0 .8rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+h3{font:600 1rem/1.3 "Instrument Sans",sans-serif;color:var(--fg);margin:1.6rem 0 .4rem}
+p{margin:.7rem 0}.lead{font-size:1.15rem;color:var(--fg)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:1px solid var(--accent);border-radius:4px;font:500 .85rem "JetBrains Mono",monospace;text-decoration:none;color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.price{display:flex;gap:2.5rem;flex-wrap:wrap;margin:1.2rem 0;padding:1.3rem 1.4rem;background:var(--bg-2);border:1px solid var(--rule);border-radius:6px}
+.price div{font-size:.92rem;color:var(--dim);max-width:15rem}.price strong{display:block;font:600 1.9rem/1.2 "Cinzel",serif;color:var(--fg)}
+pre{background:var(--bg-2);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;overflow-x:auto;font:400 .82rem/1.55 "JetBrains Mono",monospace;color:var(--fg)}
+code{font:400 .86em "JetBrains Mono",monospace;color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.93rem}
+th,td{text-align:left;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--fg);font-weight:600;white-space:nowrap}td:first-child{min-width:5.2rem}td code{overflow-wrap:anywhere}
+ul{padding-left:1.2rem;margin:.6rem 0}li{margin:.3rem 0}
+.note{border-left:2px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:1.1rem 0;color:var(--fg-2)}
+footer{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--dim)}
+pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
+</style></head>
+<body>
+<header>
+<a class="home" href="../">Protocolis</a>
+<nav aria-label="Sections"><a href="#quick-start">quick start</a><a href="#pricing">pricing</a><a href="#teams">teams</a><a href="#reference">reference</a><a href="../#benchmarks">benchmarks</a></nav>
+</header>
+<main>
+
+<h1>Send a web task. Pay when it finishes.</h1>
+<p class="lead">One request carries a task in plain words. Protocolis opens the site, does the work, reads the page back to check the result, and returns the answer.</p>
+<div class="actions"><a class="btn primary" href="https://protocolis-engine-1042802186071.us-central1.run.app/signup">Get a key</a><a class="btn" href="#quick-start">Quick start</a><a class="btn" href="https://protocolis-engine-1042802186071.us-central1.run.app/team">Team console</a></div>
+
+<div class="price" id="pricing">
+<div><strong>$0.10</strong>for a finished task</div>
+<div><strong>$0.00</strong>for a task that does not finish</div>
+<div><strong>$1.00</strong>of free credit for every new team, once</div>
+</div>
+<p>There is no subscription, no charge for browser time and no charge per step. To add credit, write to <a href="mailto:hello@protocolis.co">hello@protocolis.co</a>; card payments are not open yet.</p>
+
+<h2 id="quick-start">Quick start</h2>
+<p><strong>1.</strong> <a href="https://protocolis-engine-1042802186071.us-central1.run.app/signup">Get a key</a>: enter a team name and your work email, and open the link we send. The page shows your key once.</p>
+<p><strong>2.</strong> Send a task.</p>
+<pre>curl https://protocolis-engine-1042802186071.us-central1.run.app/v1/task \
+  -H "Authorization: Bearer $PROTOCOLIS_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"task": "What is the price of the book A Light in the Attic?",
+       "url": "https://books.toscrape.com"}'</pre>
+<p><strong>3.</strong> Read the reply.</p>
+<pre>{
+  "outcome": "done",
+  "answer": "£51.77",
+  "verified": true,
+  "elapsedMs": 7029,
+  "runId": "0f3a9c1e5b7d4e2a8c6f1b3d5e7a9c0b",
+  "chargedUsd": 0.1
+}</pre>
+<p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>chargedUsd</code> is what this request cost your team.</p>
+
+<h2 id="teams">Teams and staff</h2>
+<p>One company is one team. The person who signs up becomes its first admin and brings in everyone else from the <a href="https://protocolis-engine-1042802186071.us-central1.run.app/team">team console</a>.</p>
+<table>
+<thead><tr><th>Who</th><th>Can do</th></tr></thead>
+<tbody>
+<tr><td>Admin</td><td>Invite one address, a list, or a pasted export from Google Workspace or Microsoft 365. Cancel invites, remove people, make someone an admin, set a monthly spending cap, read every charge.</td></tr>
+<tr><td>Member</td><td>Run tasks. See the team's balance. Make and revoke their own API keys.</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Joining is by invite only.</strong> Each person gets an email link that works once and expires after 7 days. Opening it shows that person's own key.</li>
+<li><strong>Every person has their own keys,</strong> so the team's charges show who ran what.</li>
+<li><strong>Removing someone works at once.</strong> All of their keys stop on the next request.</li>
+<li><strong>One shared balance.</strong> A task reserves its price before it runs, so two people can never spend the same last credit.</li>
+<li><strong>A team cannot lock itself out.</strong> The last admin cannot be removed or step down.</li>
+<li><strong>Keys are not stored.</strong> We keep only a fingerprint of each key and each invite code, so neither can be read back.</li>
+</ul>
+
+<h2 id="logins">Sites that need a sign-in</h2>
+<p>Today the hosted service runs tasks on pages anyone can open. Tasks behind a login are not available on it yet.</p>
+<p class="note">A password is never accepted inside a task. Words in a task pass through an AI model, and a password must not. When saved logins open on the hosted service, a person will save them once in a vault, and a task will name the saved login.</p>
+
+<h2 id="reference">Reference</h2>
+<h3>Run a task</h3>
+<pre>POST /v1/task
+Authorization: Bearer pk_...
+Content-Type: application/json</pre>
+<table>
+<thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>task</code></td><td>Yes</td><td>What to do, in plain words. Up to 8,000 bytes.</td></tr>
+<tr><td><code>url</code></td><td>No</td><td>Where to start. An <code>https</code> address. Give one whenever you know it.</td></tr>
+</tbody>
+</table>
+<h3>The reply</h3>
+<table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>outcome</code></td><td><code>done</code>, <code>failed</code>, <code>handback</code> (the engine stopped and says why), <code>cancelled</code> or <code>timeout</code>.</td></tr>
+<tr><td><code>answer</code></td><td>The result as text, or <code>null</code>.</td></tr>
+<tr><td><code>verified</code></td><td><code>true</code>, <code>false</code> or <code>null</code>, as described above.</td></tr>
+<tr><td><code>elapsedMs</code></td><td>How long the task took.</td></tr>
+<tr><td><code>runId</code></td><td>The task's identifier. Quote it if you write to us about a task.</td></tr>
+<tr><td><code>chargedUsd</code></td><td><code>0.1</code> when the outcome is <code>done</code> with an answer; otherwise <code>0</code>.</td></tr>
+</tbody>
+</table>
+<h3>Refusals</h3>
+<table>
+<thead><tr><th>Status</th><th>Error</th><th>What it means</th><th>Charged</th></tr></thead>
+<tbody>
+<tr><td>400</td><td><code>invalid_request</code></td><td>The body is not as described above.</td><td>No</td></tr>
+<tr><td>401</td><td><code>invalid_api_key</code></td><td>The key is missing, wrong or revoked.</td><td>No</td></tr>
+<tr><td>402</td><td><code>credit_exhausted</code></td><td>The team has less credit than one task costs.</td><td>No</td></tr>
+<tr><td>402</td><td><code>monthly_limit_reached</code></td><td>The team's own spending cap is reached.</td><td>No</td></tr>
+<tr><td>429</td><td><code>busy</code></td><td>This person already has a task running.</td><td>No</td></tr>
+<tr><td>429</td><td><code>too_many_unfinished_today</code></td><td>The team left 30 tasks unfinished today. The count resets at midnight UTC.</td><td>No</td></tr>
+<tr><td>503</td><td><code>engine_unavailable</code></td><td>The engine could not take the task.</td><td>No</td></tr>
+</tbody>
+</table>
+<h3>Limits</h3>
+<ul>
+<li>A task has up to 110 seconds.</li>
+<li>Each person runs one task at a time.</li>
+<li>The service starts on demand, so the first request after a quiet spell takes longer.</li>
+<li>Some sites refuse visits from data-centre addresses. A task on such a site ends unfinished and is not charged.</li>
+</ul>
+<h3>Team and key routes</h3>
+<table>
+<thead><tr><th>Route</th><th>Who</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>GET /v1/me</code></td><td>Member</td><td>Your email, role, and the team's balance, cap and spend this month.</td></tr>
+<tr><td><code>GET /v1/keys</code>, <code>POST /v1/keys</code>, <code>DELETE /v1/keys/:start</code></td><td>Member</td><td>List, make and revoke your own keys.</td></tr>
+<tr><td><code>GET /v1/team/members</code></td><td>Admin</td><td>People and open invites.</td></tr>
+<tr><td><code>POST /v1/team/invites</code></td><td>Admin</td><td>Invite: <code>{"emails": "...", "role": "member"}</code>. Up to 500 addresses a call.</td></tr>
+<tr><td><code>DELETE /v1/team/invites/:email</code></td><td>Admin</td><td>Cancel an invite.</td></tr>
+<tr><td><code>DELETE /v1/team/members/:email</code></td><td>Admin</td><td>Remove a person.</td></tr>
+<tr><td><code>PUT /v1/team/members/:email/role</code></td><td>Admin</td><td><code>{"role": "admin"}</code> or <code>"member"</code>.</td></tr>
+<tr><td><code>PUT /v1/team/limit</code></td><td>Admin</td><td><code>{"monthlyLimitUsd": 50}</code>, or <code>null</code> for no cap.</td></tr>
+<tr><td><code>GET /v1/team/usage</code></td><td>Admin</td><td>The last 200 charges and credits.</td></tr>
+</tbody>
+</table>
+
+<h2 id="more">More</h2>
+<ul>
+<li><a href="../#benchmarks">Benchmarks</a> against Browser Use, Stagehand and Playwright MCP, with <a href="../benchmark-tasksets/replication/">a kit to re-run them</a>.</li>
+<li><a href="../paper/">The paper</a> on how the engine works.</li>
+<li><a href="https://app.protocolis.co/">The testing platform</a>: a chat interface for invited evaluators. It is kept for testing; the API above is the service.</li>
+<li>Questions: <a href="mailto:hello@protocolis.co">hello@protocolis.co</a></li>
+</ul>
+</main>
+<footer>Protocolis · Patent pending · <a href="../">protocolis.co</a></footer>
+</body></html>
