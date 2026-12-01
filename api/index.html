@@ -118,12 +118,16 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 }
 </style>
 <style>
+/* The column is pinned to the window's left edge, as in the app; the header and footer run the full width so the
+   wordmark sits over the column. On wide windows a section lays its parts side by side instead of leaving the
+   right half empty. */
 .docs-layout {
   display: grid;
   grid-template-columns: 15rem minmax(0, 1fr);
-  max-width: var(--frame);
-  margin-inline: auto;
 }
+.header-inner { max-width: none; padding-inline: 1.85rem var(--gutter); }
+footer { max-width: none; margin: 0; }
+.cols > * { min-width: 0; }
 .docs-column { background: var(--panel); border-right: 1px solid var(--line); }
 .section-nav {
   position: sticky;
@@ -157,7 +161,7 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 .docs-layout:has(#teams:target) a[href="#teams"],
 .docs-layout:has(#reference:target) a[href="#reference"],
 .docs-layout:has(#limits:target) a[href="#limits"] { border-color: var(--accent); color: var(--fg); }
-.docs-content { min-width: 0; padding: 2rem var(--gutter) 4rem; }
+.docs-content { min-width: 0; max-width: 112rem; padding: 2rem var(--gutter) 4rem; }
 .docs-content [id] { scroll-margin-block-start: 1.25rem; }
 .start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); align-items: start; }
 .start-grid > * { min-width: 0; }
@@ -190,6 +194,15 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 }
 @media (max-width: 71rem) {
   .start-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* The page breaks long words anywhere, which lets a table squeeze a short column until "Status" or "Member" splits
+   in the middle. Above phone width a table column is at least as wide as its longest word. */
+@media (min-width: 36.01rem) {
+  .docs-content table { overflow-wrap: break-word; }
+}
+@media (min-width: 100rem) {
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 3vw, 3.5rem); align-items: start; }
+  .cols > * > :first-child { margin-top: 0; }
 }
 @media (max-width: 56.24rem) {
   .docs-layout { grid-template-columns: minmax(0, 1fr); }
@@ -226,10 +239,10 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
     <p class="section-label" id="section-title">API pricing</p>
     <a href="#quick-start">Quick start</a>
     <a href="#pricing">Pricing</a>
-    <a href="#licensing">Licensing</a>
     <a href="#teams">Accounts and teams</a>
     <a href="#reference">Reference</a>
     <a href="#limits">Limits</a>
+    <a href="#licensing">Licensing</a>
   </nav>
 </aside>
 <main class="docs-content">
@@ -267,18 +280,18 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
   "verified": true,
   "elapsedMs": 7029,
   "runId": "0f3a9c1e5b7d4e2a8c6f1b3d5e7a9c0b",
-  "chargedUsd": 0.1
+  "chargedUsd": 0.1,
+  "taskId": "task_5f0c2a9b7e1d4c3a8b6f0e2d"
 }</pre>
-<p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>chargedUsd</code> is what this request cost your team.</p>
+<p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>chargedUsd</code> is what this request cost your team. <code>taskId</code> is the task's number: with it you can fetch the answer again for 24 hours.</p>
 </details></li>
 </ol>
 </section>
 </div>
 <section class="doc-section" aria-labelledby="teams">
-<h2 id="licensing">Licensing</h2>
-<p>Everything above is the hosted service: you call our API and we run the browser. If you would rather run the engine on your own machines, that is a yearly licence, arranged with us directly and not through this page. Write to <a href="mailto:hello@protocolis.co?subject=Licence">hello@protocolis.co</a> and say what you want to run it for.</p>
-
 <h2 id="teams">Accounts and teams</h2>
+<div class="cols">
+<div>
 <p>An account can be one person or a whole company. The person who signs up is its first admin and brings in everyone else from the <a href="https://api.protocolis.co/team">console</a>. People sign in; programs use keys.</p>
 <table>
 <thead><tr><th>Who</th><th>Can do</th></tr></thead>
@@ -287,6 +300,8 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 <tr><td>Member</td><td>Run tasks. See the team's balance. Make and revoke their own API keys.</td></tr>
 </tbody>
 </table>
+</div>
+<div>
 <ul>
 <li><strong>Joining is by invite only.</strong> Each person gets an email link that works once and expires after 7 days. Opening it signs them in and shows their own key once; signing in with Google or GitHub at the invited address joins the same team.</li>
 <li><strong>Every person has their own keys,</strong> so the team's charges show who ran what.</li>
@@ -295,9 +310,13 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 <li><strong>A team cannot lock itself out.</strong> The last admin cannot be removed or step down.</li>
 <li><strong>Keys are not stored.</strong> We keep only a fingerprint of each key and each invite code, so neither can be read back.</li>
 </ul>
+</div>
+</div>
 </section>
 <section class="doc-section" aria-labelledby="reference">
 <h2 id="reference">Reference</h2>
+<div class="cols">
+<div>
 <h3>Run a task</h3>
 <pre>POST /v1/task
 Authorization: Bearer pk_...
@@ -309,6 +328,7 @@ Content-Type: application/json</pre>
 <tr><td><code>url</code></td><td>No</td><td>Where to start. An <code>https</code> address. Give one whenever you know it.</td></tr>
 </tbody>
 </table>
+<p>Optional header: <code>Idempotency-Key</code>, a value you choose for this request (1 to 128 letters, digits, <code>_</code> <code>.</code> <code>:</code> <code>-</code>). It makes a retry safe: see <a href="#retries">Retries</a>.</p>
 <h3>The reply</h3>
 <table>
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
@@ -317,19 +337,42 @@ Content-Type: application/json</pre>
 <tr><td><code>answer</code></td><td>The result as text, or <code>null</code>.</td></tr>
 <tr><td><code>verified</code></td><td><code>true</code>, <code>false</code> or <code>null</code>, as described above.</td></tr>
 <tr><td><code>elapsedMs</code></td><td>How long the task took.</td></tr>
-<tr><td><code>runId</code></td><td>The task's identifier. Quote it if you write to us about a task.</td></tr>
+<tr><td><code>runId</code></td><td>The engine's own reference for the run.</td></tr>
+<tr><td><code>taskId</code></td><td>The task's number. Use it to fetch the answer again, and quote it if you write to us about a task. Also sent as the <code>protocolis-task-id</code> response header.</td></tr>
+<tr><td><code>replayed</code></td><td><code>true</code> only when this reply is the saved answer to an earlier request with the same <code>Idempotency-Key</code>.</td></tr>
 <tr><td><code>chargedUsd</code></td><td><code>0.1</code> when the outcome is <code>done</code> with an answer; otherwise <code>0</code>.</td></tr>
 </tbody>
 </table>
+<h3 id="retries">Retries</h3>
+<p>A task can take a while, and a connection can drop before the reply arrives. Send an <code>Idempotency-Key</code> with the request, and if you get no reply, send the same request again with the same key.</p>
+<table>
+<thead><tr><th>When you resend</th><th>You get</th></tr></thead>
+<tbody>
+<tr><td>The task has finished</td><td>The saved reply, with <code>"replayed": true</code>. It is not run again and not charged again.</td></tr>
+<tr><td>The task is still running</td><td><code>409 task_in_progress</code> with the <code>taskId</code>, and <code>Retry-After: 5</code>.</td></tr>
+<tr><td>The same key with a different task</td><td><code>422 idempotency_key_reused</code>.</td></tr>
+</tbody>
+</table>
+<p>A key belongs to the person whose API key sent it, and is remembered for 24 hours. Without the header, every request is a new task.</p>
+<h3 id="fetch">Fetch a task again</h3>
+<pre>GET /v1/task/:taskId
+Authorization: Bearer pk_...</pre>
+<p>Returns <code>taskId</code>, <code>state</code>, <code>outcome</code>, <code>answer</code>, <code>verified</code>, <code>elapsedMs</code>, <code>runId</code>, <code>chargedUsd</code>, <code>createdAt</code> and <code>finishedAt</code>. <code>state</code> is <code>running</code>, one of the outcomes above, or <code>lost</code>: the task did not report back within 5 minutes, it was not charged, and it can be sent again. The person who sent a task and the team's admins can read it, for 24 hours.</p>
+</div>
+<div>
 <h3>Refusals</h3>
 <table>
 <thead><tr><th>Status</th><th>Error</th><th>What it means</th><th>Charged</th></tr></thead>
 <tbody>
 <tr><td>400</td><td><code>invalid_request</code></td><td>The body is not as described above.</td><td>No</td></tr>
+<tr><td>400</td><td><code>invalid_idempotency_key</code></td><td>The <code>Idempotency-Key</code> header is not as described above.</td><td>No</td></tr>
 <tr><td>401</td><td><code>invalid_api_key</code></td><td>The key is missing, wrong or revoked.</td><td>No</td></tr>
 <tr><td>402</td><td><code>credit_exhausted</code></td><td>The team has less credit than one task costs.</td><td>No</td></tr>
 <tr><td>402</td><td><code>add_credit_to_continue</code></td><td>A team on free credit alone has left 20 tasks unfinished. Adding credit lifts this.</td><td>No</td></tr>
 <tr><td>402</td><td><code>monthly_limit_reached</code></td><td>The team's own spending cap is reached.</td><td>No</td></tr>
+<tr><td>404</td><td><code>task_not_found</code></td><td>No task with that number that you may read, or it is more than 24 hours old.</td><td>No</td></tr>
+<tr><td>409</td><td><code>task_in_progress</code></td><td>A request with this <code>Idempotency-Key</code> is still running. The reply carries its <code>taskId</code>.</td><td>No</td></tr>
+<tr><td>422</td><td><code>idempotency_key_reused</code></td><td>This <code>Idempotency-Key</code> was already used for a different task.</td><td>No</td></tr>
 <tr><td>429</td><td><code>busy</code></td><td>This person already has a task running.</td><td>No</td></tr>
 <tr><td>429</td><td><code>too_many_unfinished_today</code></td><td>The team left 30 tasks unfinished today. The count resets at midnight UTC.</td><td>No</td></tr>
 <tr><td>503</td><td><code>engine_unavailable</code></td><td>The engine could not take the task.</td><td>No</td></tr>
@@ -339,6 +382,7 @@ Content-Type: application/json</pre>
 <table>
 <thead><tr><th>Route</th><th>Who</th><th>Does</th></tr></thead>
 <tbody>
+<tr><td><code>GET /v1/task/:taskId</code></td><td>Member</td><td>A task you sent, for 24 hours. Admins can read any task of the team.</td></tr>
 <tr><td><code>GET /v1/me</code></td><td>Member</td><td>Your email, role, and the team's balance, cap and spend this month.</td></tr>
 <tr><td><code>GET /v1/keys</code>, <code>POST /v1/keys</code>, <code>DELETE /v1/keys/:start</code></td><td>Member</td><td>List, make and revoke your own keys.</td></tr>
 <tr><td><code>GET /v1/team/members</code></td><td>Admin</td><td>People and open invites.</td></tr>
@@ -350,18 +394,30 @@ Content-Type: application/json</pre>
 <tr><td><code>GET /v1/team/usage</code></td><td>Admin</td><td>The last 200 charges and credits.</td></tr>
 </tbody>
 </table>
+</div>
+</div>
 </section>
 <section class="doc-section" aria-labelledby="limits">
 <h2 id="limits">Limits</h2>
+<div class="cols">
+<div>
 <ul>
-<li>A task has up to 110 seconds.</li>
+<li>A task has up to 110 seconds. Allow 3 minutes before your program gives up on a reply, then <a href="#retries">resend with the same key</a>.</li>
 <li>Each person runs one task at a time.</li>
 <li>The service starts on demand, so the first request after a quiet spell takes longer.</li>
 <li>Some sites refuse visits from data-centre addresses. A task on such a site ends unfinished and is not charged.</li>
 </ul>
+</div>
+<div>
 <h3 id="logins">Sites that need a sign-in</h3>
 <p>Today the hosted service runs tasks on pages anyone can open. Tasks behind a login are not available on it yet, and neither are tasks that create an account on a site.</p>
 <p class="note">A password is never accepted inside a task. Words in a task pass through an AI model, and a password must not. When saved logins open on the hosted service, a person will save them once in a vault, and a task will name the saved login.</p>
+</div>
+</div>
+</section>
+<section class="doc-section" aria-labelledby="licensing">
+<h2 id="licensing">Licensing</h2>
+<p>Everything above is the hosted service: you call our API and we run the browser. If you would rather run the engine on your own machines, that is a yearly licence, arranged with us directly and not through this page. Write to <a href="mailto:hello@protocolis.co?subject=Licence">hello@protocolis.co</a> and say what you want to run it for.</p>
 </section>
 <section class="doc-section" aria-labelledby="more">
 <h2 id="more">More</h2>

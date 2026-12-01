@@ -2,7 +2,7 @@
 
 > Solid-state browsing for AI agents. Protocolis is the first universal, self-healing, just-in-time web compiler for AI agents, to the inventor's knowledge and the public systems reviewed. Operational, revenue-generating, patents pending, and offered for outright acquisition.
 
-Updated: 30 November 2026.
+Updated: 1 December 2026.
 Website: https://protocolis.co/
 API pricing: https://protocolis.co/api/
 
@@ -54,7 +54,8 @@ Protocolis is offered as a hosted API. One request carries a web task in plain w
 - Price: $0.10 for a finished task. A task that does not finish costs nothing. Every new team gets $1.00 of free credit, once.
 - Get a key or sign in at https://api.protocolis.co/login using Google, GitHub or a one-use email link. The same steps create an account for a new user. A team name is optional. Programs use API keys made in the console.
 - Run a task: `POST https://api.protocolis.co/v1/task` with `Authorization: Bearer pk_...` and a JSON body `{"task": "...", "url": "https://..."}`. `url` is optional.
-- Reply: `{"outcome", "answer", "verified", "elapsedMs", "runId", "chargedUsd"}`. `outcome` is `done`, `failed`, `handback`, `cancelled` or `timeout`. `chargedUsd` is 0.1 only when the outcome is `done` with an answer.
+- Reply: `{"outcome", "answer", "verified", "elapsedMs", "runId", "chargedUsd", "taskId"}`. `outcome` is `done`, `failed`, `handback`, `cancelled` or `timeout`. `chargedUsd` is 0.1 only when the outcome is `done` with an answer.
+- Safe retries: send an `Idempotency-Key` header (1 to 128 letters, digits, `_ . : -`). Resending the same request with the same key returns the saved reply with `"replayed": true` and no second charge; while the task still runs it returns 409 `task_in_progress` with the `taskId`. `GET https://api.protocolis.co/v1/task/{taskId}` returns a task again for 24 hours.
 - Limits: 110 seconds a task; one task at a time for each person; pages that need a sign-in, and tasks that create an account on a site, are not available on the hosted service yet; a password is never accepted inside a task.
 - Teams: one company is one team; an admin invites staff by email and each person gets their own key. Console: https://api.protocolis.co/team
 - Full reference: https://protocolis.co/api/
