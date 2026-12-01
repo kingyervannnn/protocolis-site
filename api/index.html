@@ -49,7 +49,7 @@ pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
 
 <h1>Send a web task. Pay when it finishes.</h1>
 <p class="lead">One request carries a task in plain words. Protocolis opens the site, does the work, reads the page back to check the result, and returns the answer.</p>
-<div class="actions"><a class="btn primary" href="https://api.protocolis.co/signup">Get a key</a><a class="btn" href="#quick-start">Quick start</a><a class="btn" href="https://api.protocolis.co/team">Team console</a></div>
+<div class="actions"><a class="btn primary" href="https://api.protocolis.co/signup">Get a key</a><a class="btn" href="#quick-start">Quick start</a><a class="btn" href="https://api.protocolis.co/login">Sign in</a></div>
 
 <div class="price" id="pricing">
 <div><strong>$0.10</strong>for a finished task</div>
@@ -59,7 +59,7 @@ pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
 <p>There is no subscription, no charge for browser time and no charge per step. To add credit, write to <a href="mailto:hello@protocolis.co">hello@protocolis.co</a>; card payments are not open yet.</p>
 
 <h2 id="quick-start">Quick start</h2>
-<p><strong>1.</strong> <a href="https://api.protocolis.co/signup">Get a key</a>: enter a team name and your work email, and open the link we send. The page shows your key once.</p>
+<p><strong>1.</strong> <a href="https://api.protocolis.co/signup">Get a key</a>: enter your email address and open the link we send. It signs you in and shows your first key once. A team name is optional; leave it empty if it is only you. There is no password: you <a href="https://api.protocolis.co/login">sign in</a> again with a fresh emailed link, and make more keys in the console.</p>
 <p><strong>2.</strong> Send a task.</p>
 <pre>curl https://api.protocolis.co/v1/task \
   -H "Authorization: Bearer $PROTOCOLIS_KEY" \
@@ -78,7 +78,7 @@ pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
 <p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>chargedUsd</code> is what this request cost your team.</p>
 
 <h2 id="teams">Teams and staff</h2>
-<p>One company is one team. The person who signs up becomes its first admin and brings in everyone else from the <a href="https://api.protocolis.co/team">team console</a>.</p>
+<p>An account can be one person or a whole company. The person who signs up is its first admin and brings in everyone else from the <a href="https://api.protocolis.co/team">console</a>. People sign in; programs use keys.</p>
 <table>
 <thead><tr><th>Who</th><th>Can do</th></tr></thead>
 <tbody>
