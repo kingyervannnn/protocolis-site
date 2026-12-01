@@ -8,65 +8,303 @@
 <meta property="og:title" content="Protocolis API and pricing"><meta property="og:description" content="Send a web task in plain words, get back the result, checked on the page itself. $0.10 for a finished task; a task that does not finish costs nothing.">
 <meta property="og:image" content="https://protocolis.co/media/og-card-v2.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../glyph.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#0e0e0e;--bg-2:#161616;--fg:#ece8df;--fg-2:#c3beb2;--dim:#8c887f;--rule:rgba(236,232,223,.14);--accent:#c9a061;--accent-ink:#0e0e0e}
-@media (prefers-color-scheme:light){:root{--bg:#eef0f3;--bg-2:#ffffff;--fg:#17191d;--fg-2:#45474c;--dim:#646a73;--rule:rgba(23,30,45,.13);--accent:#8f6a2c;--accent-ink:#ffffff}}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg-2);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:880px;margin:0 auto;padding:1.4rem 1.25rem}
-header a.home{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em;color:var(--fg);text-decoration:none;font-size:1.05rem}
-header nav{display:flex;gap:1.1rem;flex-wrap:wrap;font:500 .78rem "JetBrains Mono",monospace;text-transform:lowercase}
-header nav a{color:var(--dim);text-decoration:none}header nav a:hover{color:var(--fg)}
-main{max-width:880px;margin:0 auto;padding:1rem 1.25rem 6rem}
-h1{font:600 clamp(1.9rem,4.6vw,2.9rem)/1.12 "Cinzel",serif;color:var(--fg);margin:2.2rem 0 1rem;letter-spacing:.01em}
-h2{font:600 1.35rem/1.25 "Cinzel",serif;color:var(--fg);margin:3.4rem 0 .8rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
-h3{font:600 1rem/1.3 "Instrument Sans",sans-serif;color:var(--fg);margin:1.6rem 0 .4rem}
-p{margin:.7rem 0}.lead{font-size:1.15rem;color:var(--fg)}
-.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
-.btn{display:inline-block;padding:.7rem 1.15rem;border:1px solid var(--accent);border-radius:4px;font:500 .85rem "JetBrains Mono",monospace;text-decoration:none;color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink)}
-.price{display:flex;gap:2.5rem;flex-wrap:wrap;margin:1.2rem 0;padding:1.3rem 1.4rem;background:var(--bg-2);border:1px solid var(--rule);border-radius:6px}
-.price div{font-size:.92rem;color:var(--dim);max-width:15rem}.price strong{display:block;font:600 1.9rem/1.2 "Cinzel",serif;color:var(--fg)}
-pre{background:var(--bg-2);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;overflow-x:auto;font:400 .82rem/1.55 "JetBrains Mono",monospace;color:var(--fg)}
-code{font:400 .86em "JetBrains Mono",monospace;color:var(--fg)}
-table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.93rem}
-th,td{text-align:left;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
-th{color:var(--fg);font-weight:600;white-space:nowrap}td:first-child{min-width:5.2rem}td code{overflow-wrap:anywhere}
-ul{padding-left:1.2rem;margin:.6rem 0}li{margin:.3rem 0}
-.note{border-left:2px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:1.1rem 0;color:var(--fg-2)}
-footer{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--dim)}
-pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
+:root {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --panel: #161616;
+  --fg: #ece8df;
+  --secondary: #c3beb2;
+  --dim: #8c887f;
+  --line: rgba(236,232,223,.14);
+  --accent: #c9a061;
+  --on-accent: #0e0e0e;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --gutter: clamp(1rem, 3vw, 3rem);
+  --frame: 90rem;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #eef0f3;
+    --panel: #fff;
+    --fg: #17191d;
+    --secondary: #45474c;
+    --dim: #646a73;
+    --line: rgba(23,30,45,.13);
+    --accent: #8f6a2c;
+    --on-accent: #fff;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--secondary);
+  font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-header { background: var(--panel); border-bottom: 1px solid var(--line); }
+.header-inner {
+  max-width: var(--frame);
+  min-height: 4rem;
+  margin-inline: auto;
+  padding: .75rem var(--gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1.25rem;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--fg);
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-decoration: none;
+}
+.wordmark svg { width: 18px; height: 28px; color: var(--accent); }
+.site-nav, .actions { display: flex; flex-wrap: wrap; align-items: center; }
+.site-nav { gap: .4rem clamp(.75rem, 2vw, 2rem); }
+.site-nav a { font-size: 13px; font-weight: 550; text-decoration: none; }
+.site-nav a:not(.btn) { padding-block: .55rem; color: var(--secondary); }
+.site-nav a[aria-current], .site-nav a:not(.btn):hover { color: var(--fg); text-decoration: underline; text-underline-offset: .35em; }
+.btn {
+  display: inline-block;
+  padding: .55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--fg);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.btn.primary:hover { text-decoration: underline; }
+h1, h2, h3, strong, th { color: var(--fg); }
+h1 { margin: 0; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; }
+h2 { margin: 2.5rem 0 .85rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.015em; }
+h3 { margin: 1.5rem 0 .5rem; font-size: 1rem; }
+p { margin: .65rem 0; }
+ul { margin: .75rem 0; padding-left: 1.25rem; }
+li + li { margin-top: .4rem; }
+pre, code { color: var(--fg); font-family: var(--mono); }
+code { font-size: .93em; }
+pre {
+  margin: .65rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+table { width: 100%; margin-block: .9rem; border-collapse: collapse; font-size: 13px; }
+th, td { padding: .65rem .6rem; border-block-end: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+.policy { max-width: 50rem; margin: auto; padding: clamp(2rem, 5vw, 4rem) var(--gutter); }
+.policy h1 + p { margin-block: .8rem 1.75rem; }
+.policy h1 + p strong { color: var(--dim); font-size: 13px; font-weight: 500; }
+.policy h2 { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.policy .lead { color: var(--fg); font-size: 1rem; }
+footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+@media (max-width: 36rem) {
+  .header-inner { gap: .4rem; }
+  .site-nav { width: 100%; justify-content: space-between; gap: .25rem .5rem; }
+}
+</style>
+<style>
+.docs-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  max-width: var(--frame);
+  margin-inline: auto;
+}
+.docs-column { background: var(--panel); border-right: 1px solid var(--line); }
+.section-nav {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 2rem 1rem;
+}
+.section-label {
+  margin: 0 0 1rem;
+  padding-left: .85rem;
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.section-nav a {
+  display: block;
+  padding: .6rem .75rem;
+  border-left: 2px solid transparent;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.section-nav a:hover, .section-nav a:focus-visible { color: var(--fg); background: var(--bg); }
+.docs-layout:has(#quick-start:target) a[href="#quick-start"],
+.docs-layout:has(#pricing:target) a[href="#pricing"],
+.docs-layout:has(#teams:target) a[href="#teams"],
+.docs-layout:has(#reference:target) a[href="#reference"],
+.docs-layout:has(#limits:target) a[href="#limits"] { border-color: var(--accent); color: var(--fg); }
+.docs-content { min-width: 0; padding: 2rem var(--gutter) 4rem; }
+.docs-content [id] { scroll-margin-block-start: 1.25rem; }
+.start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 2.5vw, 2.5rem); align-items: start; }
+.start-grid > * { min-width: 0; }
+.tagline { margin: 1rem 0 .4rem; color: var(--fg); font-size: 1rem; font-weight: 600; }
+.start-grid h1 { text-wrap: balance; }
+.actions { gap: .65rem; margin: 1.25rem 0 2rem; }
+.price { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: .85rem 0; padding: 1rem 0; border-block: 1px solid var(--line); }
+.price div { padding-inline: .75rem; font-size: 13px; }
+.price div:first-child { padding-left: 0; }
+.price div + div { border-left: 1px solid var(--line); }
+.price strong { display: block; margin-bottom: .3rem; font: 600 1.75rem/1.25 var(--mono); letter-spacing: -.04em; }
+.start-grid h2 { margin: 0; }
+.quick-start { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1rem, 2vw, 1.6rem); }
+.steps { padding-left: 1.5rem; margin: 1rem 0 0; }
+.steps > li { padding-left: .25rem; }
+.steps > li::marker { font: 550 13px var(--mono); color: var(--accent); }
+.steps > li + li { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.steps pre { background: var(--bg); }
+.steps p:last-child, .steps pre:last-child { margin-bottom: 0; }
+.steps summary { color: var(--fg); font-weight: 600; cursor: pointer; }
+.steps summary::marker { color: var(--accent); }
+.doc-section { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.doc-section h2:first-child { margin-top: 0; }
+.doc-section > p, .doc-section > ul { max-width: 80ch; }
+.note { border-left: 2px solid var(--accent); padding: .2rem 0 .2rem 1rem; }
+@media (min-width: 56.25rem) {
+  html { scroll-padding-block-start: 4rem; }
+  .site-header { position: sticky; top: 0; z-index: 1; }
+  .section-nav { top: 4rem; max-height: calc(100vh - 4rem); }
+}
+@media (max-width: 71rem) {
+  .start-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 56.24rem) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); }
+  .docs-column { border-right: 0; border-bottom: 1px solid var(--line); }
+  .section-nav { position: static; display: flex; flex-wrap: wrap; gap: .25rem .5rem; padding: .65rem var(--gutter); max-height: none; }
+  .section-label { flex-basis: 100%; margin: 0; padding-left: .5rem; }
+  .section-nav a { padding: .35rem .45rem; }
+}
+@media (max-width: 36rem) {
+  .docs-content { padding-top: 1.5rem; }
+  .price div { padding-inline: .4rem; }
+  th, td { padding-inline: .35rem; }
+}
+@media (max-width: 22rem) {
+  .price { grid-template-columns: 1fr; gap: .8rem; }
+  .price div { padding: 0; }
+  .price div + div { border-left: 0; }
+}
 </style></head>
 <body>
-<header>
-<a class="home" href="../">Protocolis</a>
-<nav aria-label="Sections"><a href="#quick-start">quick start</a><a href="#pricing">pricing</a><a href="#teams">teams</a><a href="#reference">reference</a><a href="../#benchmarks">benchmarks</a></nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 587 927">
+<g transform="translate(0.000000,927.000000) scale(0.100000,-0.100000)"
+fill="currentColor">
+<path d="M2399 9191 c17 -31 83 -83 138 -108 l52 -24 -2 -502 -3 -502 28 -78
+28 -78 0 -1064 c0 -847 3 -1063 13 -1060 6 3 36 -1 64 -8 l53 -14 2 811 3 811
+655 0 655 0 63 -29 c57 -26 94 -61 378 -353 173 -179 322 -336 331 -349 37
+-57 43 -127 43 -511 0 -392 -5 -448 -45 -518 -13 -22 -178 -191 -368 -375
+-268 -259 -359 -342 -404 -365 l-58 -30 -735 -5 c-625 -4 -740 -7 -767 -20
+-18 -8 -145 -121 -282 -250 l-251 -235 1 -1095 1 -1095 293 -285 292 -285 2
+-200 1 -200 -50 -18 c-68 -24 -142 -99 -169 -172 -25 -68 -27 -162 -5 -229 20
+-60 97 -144 160 -175 112 -56 259 -33 349 55 133 128 134 341 3 459 -22 21
+-65 49 -95 62 l-55 25 6 332 c3 182 6 901 6 1597 0 1076 2 1268 14 1285 14 18
+38 19 918 24 l903 5 59 22 c108 41 166 86 402 309 128 122 321 304 429 405
+235 220 285 287 333 444 21 67 30 899 12 1015 -15 92 -48 176 -98 252 -35 53
+-304 335 -713 749 -181 183 -227 214 -365 249 -75 19 -113 20 -959 20 l-882 0
+-31 81 -32 80 0 509 0 508 28 7 c46 11 109 53 142 95 l32 40 -267 0 c-256 0
+-265 -1 -256 -19z M747 7862 l-689 -2 74 -63 c41 -34 134 -113 207 -174 l132
+-113 989 0 990 0 0 175 0 175 -377 0 c-208 1 -436 2 -508 3 -71 1 -440 1 -818
+-1z M580 7326 c8 -7 116 -97 240 -200 124 -103 232 -197 240 -209 13 -18 15
+-273 18 -2116 2 -1153 0 -2120 -3 -2149 l-6 -52 -227 -198 c-125 -108 -239
+-207 -255 -218 -15 -12 -27 -25 -27 -28 0 -3 125 -6 278 -6 l279 0 30 32 c17
+18 99 100 182 182 l151 149 0 2237 0 2236 -184 177 -184 177 -273 0 c-231 0
+-271 -2 -259 -14z M1390 7336 c0 -2 37 -39 83 -82 45 -44 119 -115 164 -159
+l82 -80 0 -2250 c1 -1237 -2 -2264 -5 -2282 -5 -28 -36 -61 -168 -180 -88 -80
+-168 -152 -176 -159 -12 -12 23 -14 228 -14 l242 0 0 1286 0 1286 21 26 c11
+15 92 105 180 200 l159 173 -2 1117 -3 1117 -402 3 c-222 1 -403 0 -403 -2z
+M2594 5692 c-23 -11 -50 -33 -62 -49 -21 -30 -43 -106 -37 -127 2 -6 6 -23 9
+-39 9 -39 71 -104 112 -117 80 -27 173 13 212 90 41 82 23 165 -50 223 -49 39
+-124 47 -184 19z M2800 3370 c0 -6 116 -130 258 -274 142 -143 357 -362 478
+-485 l221 -224 -136 -107 c-75 -58 -282 -220 -461 -359 -346 -271 -378 -297
+-367 -307 3 -4 57 34 119 83 62 49 239 188 393 309 153 120 318 249 365 286
+81 64 85 66 93 45 5 -12 7 -85 4 -162 -4 -109 -11 -159 -30 -229 -32 -111 -91
+-235 -158 -331 -134 -194 -389 -371 -600 -416 -34 -8 -48 -14 -41 -21 27 -27
+242 57 376 146 324 216 511 597 476 969 l-10 101 -177 181 c-275 279 -766 775
+-785 792 -13 12 -18 12 -18 3z M2580 408 c0 -71 4 -95 24 -135 14 -29 27 -76
+31 -118 l7 -71 -29 -11 c-25 -10 -21 -11 37 -11 58 0 62 1 37 11 l-29 11 7 71
+c4 39 18 95 31 125 21 47 24 69 22 134 l-3 78 -68 1 -67 2 0 -87z"/>
+</g>
+      </svg>
+      PROTOCOLIS
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/api/" aria-current="page">API and pricing</a>
+      <a href="https://api.protocolis.co/login">Sign in</a>
+      <a class="btn primary" href="https://api.protocolis.co/signup">Get a key</a>
+    </nav>
+  </div>
 </header>
-<main>
-
-<h1>Send a web task. Pay when it finishes.</h1>
+<div class="docs-layout">
+<aside class="docs-column">
+  <nav class="section-nav" aria-labelledby="section-title">
+    <p class="section-label" id="section-title">API and pricing</p>
+    <a href="#quick-start">Quick start</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#teams">Accounts and teams</a>
+    <a href="#reference">Reference</a>
+    <a href="#limits">Limits</a>
+  </nav>
+</aside>
+<main class="docs-content">
+<div class="start-grid">
+<div>
+<h1>Get a key. Send your first task.</h1>
+<p class="tagline">Send a web task. Pay when it finishes.</p>
 <p class="lead">One request carries a task in plain words. Protocolis opens the site, does the work, reads the page back to check the result, and returns the answer.</p>
-<div class="actions"><a class="btn primary" href="https://api.protocolis.co/signup">Get a key</a><a class="btn" href="#quick-start">Quick start</a><a class="btn" href="https://api.protocolis.co/login">Sign in</a></div>
+<div class="actions"><a class="btn primary" href="https://api.protocolis.co/signup">Get a key</a><a class="btn" href="https://api.protocolis.co/login">Sign in</a></div>
 
-<div class="price" id="pricing">
+<h2 id="pricing">Pricing</h2>
+<div class="price">
 <div><strong>$0.10</strong>for a finished task</div>
 <div><strong>$0.00</strong>for a task that does not finish</div>
 <div><strong>$1.00</strong>of free credit for every new team, once</div>
 </div>
-<p>There is no subscription, no charge for browser time and no charge per step. To add credit, write to <a href="mailto:hello@protocolis.co">hello@protocolis.co</a>; card payments are not open yet.</p>
-
+<p>There is no subscription, no charge for browser time and no charge per step. To add credit, an admin pays by card in the app, under Billing: $10 to $1,000 a purchase, handled by Stripe. Unused credit can be refunded within 30 days of buying it (<a href="../refunds/">refund policy</a>).</p>
+</div>
+<section class="quick-start" aria-labelledby="quick-start">
 <h2 id="quick-start">Quick start</h2>
-<p><strong>1.</strong> <a href="https://api.protocolis.co/signup">Get a key</a>: enter your email address and open the link we send. It signs you in and shows your first key once. A team name is optional; leave it empty if it is only you. There is no password: you <a href="https://api.protocolis.co/login">sign in</a> again with a fresh emailed link, and make more keys in the console.</p>
-<p><strong>2.</strong> Send a task.</p>
+<ol class="steps">
+<li><p><a href="https://api.protocolis.co/signup">Get a key</a>: continue with Google or GitHub, or enter your email address and open the link we send. Either way you are signed in, with $1.00 of credit to start. Make an API key in the app, under API keys; the emailed link also shows a first key once. There is no password: you <a href="https://api.protocolis.co/login">sign in</a> the same way next time.</p></li>
+<li><strong>Send a task.</strong>
 <pre>curl https://api.protocolis.co/v1/task \
   -H "Authorization: Bearer $PROTOCOLIS_KEY" \
   -H "Content-Type: application/json" \
   -d '{"task": "What is the price of the book A Light in the Attic?",
        "url": "https://books.toscrape.com"}'</pre>
-<p><strong>3.</strong> Read the reply.</p>
+</li>
+<li><details>
+<summary>Read the reply.</summary>
 <pre>{
   "outcome": "done",
   "answer": "£51.77",
@@ -76,8 +314,12 @@ pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
   "chargedUsd": 0.1
 }</pre>
 <p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>chargedUsd</code> is what this request cost your team.</p>
-
-<h2 id="teams">Teams and staff</h2>
+</details></li>
+</ol>
+</section>
+</div>
+<section class="doc-section" aria-labelledby="teams">
+<h2 id="teams">Accounts and teams</h2>
 <p>An account can be one person or a whole company. The person who signs up is its first admin and brings in everyone else from the <a href="https://api.protocolis.co/team">console</a>. People sign in; programs use keys.</p>
 <table>
 <thead><tr><th>Who</th><th>Can do</th></tr></thead>
@@ -87,18 +329,15 @@ pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
 </tbody>
 </table>
 <ul>
-<li><strong>Joining is by invite only.</strong> Each person gets an email link that works once and expires after 7 days. Opening it shows that person's own key.</li>
+<li><strong>Joining is by invite only.</strong> Each person gets an email link that works once and expires after 7 days. Opening it signs them in and shows their own key once; signing in with Google or GitHub at the invited address joins the same team.</li>
 <li><strong>Every person has their own keys,</strong> so the team's charges show who ran what.</li>
 <li><strong>Removing someone works at once.</strong> All of their keys stop on the next request.</li>
 <li><strong>One shared balance.</strong> A task reserves its price before it runs, so two people can never spend the same last credit.</li>
 <li><strong>A team cannot lock itself out.</strong> The last admin cannot be removed or step down.</li>
 <li><strong>Keys are not stored.</strong> We keep only a fingerprint of each key and each invite code, so neither can be read back.</li>
 </ul>
-
-<h2 id="logins">Sites that need a sign-in</h2>
-<p>Today the hosted service runs tasks on pages anyone can open. Tasks behind a login are not available on it yet, and neither are tasks that create an account on a site.</p>
-<p class="note">A password is never accepted inside a task. Words in a task pass through an AI model, and a password must not. When saved logins open on the hosted service, a person will save them once in a vault, and a task will name the saved login.</p>
-
+</section>
+<section class="doc-section" aria-labelledby="reference">
 <h2 id="reference">Reference</h2>
 <h3>Run a task</h3>
 <pre>POST /v1/task
@@ -137,13 +376,6 @@ Content-Type: application/json</pre>
 <tr><td>503</td><td><code>engine_unavailable</code></td><td>The engine could not take the task.</td><td>No</td></tr>
 </tbody>
 </table>
-<h3>Limits</h3>
-<ul>
-<li>A task has up to 110 seconds.</li>
-<li>Each person runs one task at a time.</li>
-<li>The service starts on demand, so the first request after a quiet spell takes longer.</li>
-<li>Some sites refuse visits from data-centre addresses. A task on such a site ends unfinished and is not charged.</li>
-</ul>
 <h3>Team and key routes</h3>
 <table>
 <thead><tr><th>Route</th><th>Who</th><th>Does</th></tr></thead>
@@ -159,7 +391,20 @@ Content-Type: application/json</pre>
 <tr><td><code>GET /v1/team/usage</code></td><td>Admin</td><td>The last 200 charges and credits.</td></tr>
 </tbody>
 </table>
-
+</section>
+<section class="doc-section" aria-labelledby="limits">
+<h2 id="limits">Limits</h2>
+<ul>
+<li>A task has up to 110 seconds.</li>
+<li>Each person runs one task at a time.</li>
+<li>The service starts on demand, so the first request after a quiet spell takes longer.</li>
+<li>Some sites refuse visits from data-centre addresses. A task on such a site ends unfinished and is not charged.</li>
+</ul>
+<h3 id="logins">Sites that need a sign-in</h3>
+<p>Today the hosted service runs tasks on pages anyone can open. Tasks behind a login are not available on it yet, and neither are tasks that create an account on a site.</p>
+<p class="note">A password is never accepted inside a task. Words in a task pass through an AI model, and a password must not. When saved logins open on the hosted service, a person will save them once in a vault, and a task will name the saved login.</p>
+</section>
+<section class="doc-section" aria-labelledby="more">
 <h2 id="more">More</h2>
 <ul>
 <li><a href="../#benchmarks">Benchmarks</a> against Browser Use, Stagehand and Playwright MCP, with <a href="../benchmark-tasksets/replication/">a kit to re-run them</a>.</li>
@@ -167,6 +412,8 @@ Content-Type: application/json</pre>
 <li><a href="https://app.protocolis.co/">The testing platform</a>: a chat interface for invited evaluators. It is kept for testing; the API above is the service.</li>
 <li>Questions: <a href="mailto:hello@protocolis.co">hello@protocolis.co</a></li>
 </ul>
+</section>
 </main>
+</div>
 <footer>Protocolis LLC · Patent pending · <a href="../">protocolis.co</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../refunds/">Refunds</a></footer>
 </body></html>
