@@ -52,11 +52,11 @@ Evaluation begins with recorded or live demonstrations. Under NDA, engineers can
 Protocolis is offered as a hosted API. One request carries a web task in plain words; the reply carries the result, checked on the page itself.
 
 - Price: $0.10 for a finished task. A task that does not finish costs nothing. Every new team gets $1.00 of free credit, once.
-- Get a key: https://protocolis-engine-1042802186071.us-central1.run.app/signup (a team name and a work email; the emailed link shows the key once).
-- Run a task: `POST https://protocolis-engine-1042802186071.us-central1.run.app/v1/task` with `Authorization: Bearer pk_...` and a JSON body `{"task": "...", "url": "https://..."}`. `url` is optional.
+- Get a key: https://api.protocolis.co/signup (a team name and a work email; the emailed link shows the key once).
+- Run a task: `POST https://api.protocolis.co/v1/task` with `Authorization: Bearer pk_...` and a JSON body `{"task": "...", "url": "https://..."}`. `url` is optional.
 - Reply: `{"outcome", "answer", "verified", "elapsedMs", "runId", "chargedUsd"}`. `outcome` is `done`, `failed`, `handback`, `cancelled` or `timeout`. `chargedUsd` is 0.1 only when the outcome is `done` with an answer.
 - Limits: 110 seconds a task; one task at a time for each person; pages that need a sign-in, and tasks that create an account on a site, are not available on the hosted service yet; a password is never accepted inside a task.
-- Teams: one company is one team; an admin invites staff by email and each person gets their own key. Console: https://protocolis-engine-1042802186071.us-central1.run.app/team
+- Teams: one company is one team; an admin invites staff by email and each person gets their own key. Console: https://api.protocolis.co/team
 - Full reference: https://protocolis.co/api/
 
 ## Materials and contact
