@@ -4,7 +4,7 @@
 
 Updated: 30 November 2026.
 Website: https://protocolis.co/
-API and pricing: https://protocolis.co/api/
+API pricing: https://protocolis.co/api/
 
 ## What it does
 
@@ -47,12 +47,12 @@ The acquisition offer includes the engine, credential broker, patent filings, me
 
 Evaluation begins with recorded or live demonstrations. Under NDA, engineers can run their own agents and tasks on a hosted instance. At letter of intent, a time-limited build is available for inspection.
 
-## API and pricing
+## API pricing
 
 Protocolis is offered as a hosted API. One request carries a web task in plain words; the reply carries the result, checked on the page itself.
 
 - Price: $0.10 for a finished task. A task that does not finish costs nothing. Every new team gets $1.00 of free credit, once.
-- Get a key: https://api.protocolis.co/signup (an email address; a team name is optional; the emailed link signs the person in and shows a first key once). People sign in at https://api.protocolis.co/login with an emailed one-use link; there is no password. Programs use API keys made in the console.
+- Get a key or sign in at https://api.protocolis.co/login using Google, GitHub or a one-use email link. The same steps create an account for a new user. A team name is optional. Programs use API keys made in the console.
 - Run a task: `POST https://api.protocolis.co/v1/task` with `Authorization: Bearer pk_...` and a JSON body `{"task": "...", "url": "https://..."}`. `url` is optional.
 - Reply: `{"outcome", "answer", "verified", "elapsedMs", "runId", "chargedUsd"}`. `outcome` is `done`, `failed`, `handback`, `cancelled` or `timeout`. `chargedUsd` is 0.1 only when the outcome is `done` with an answer.
 - Limits: 110 seconds a task; one task at a time for each person; pages that need a sign-in, and tasks that create an account on a site, are not available on the hosted service yet; a password is never accepted inside a task.

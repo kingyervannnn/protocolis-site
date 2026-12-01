@@ -52,9 +52,7 @@ p{margin:0}
 
 /* top bar */
 .top{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;padding-block:1.1rem;border-bottom:1px solid var(--rule)}
-.brand{display:flex;align-items:center;gap:.3rem;text-decoration:none}
-.brand img{height:2.6rem;width:auto;display:block}
-.brand b{font-family:var(--font-display);font-weight:600;letter-spacing:.3em;font-size:1.25rem;text-transform:uppercase;line-height:1}
+.brand{color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;letter-spacing:.14em;font-size:1.25rem;line-height:1;text-decoration:none}
 .top nav{display:flex;gap:1.75rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:.78rem;color:var(--fg-2)}
 .top nav a{text-decoration:none;letter-spacing:.05em}
 .top nav a:hover,.top nav a:focus-visible{color:var(--accent)}
@@ -764,7 +762,6 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
 /*RANGE*/.range-sec{padding-block:clamp(2.75rem,5vw,4.5rem)}.range-lede{color:var(--fg-2);font-size:clamp(.95rem,1.1vw,1.05rem);line-height:1.65;max-width:62rem;margin-top:1rem}.range-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.6rem}@media (max-width:760px){.range-grid{grid-template-columns:1fr}}.range-panel{margin:0;padding:1.1rem 1.2rem 1rem;background:var(--bg-2);border-radius:4px}.range-panel figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.6rem}.range-panel figcaption b{font-family:var(--font-display);font-weight:500;font-size:1.05rem;letter-spacing:.03em;color:var(--fg)}.range-panel figcaption span{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2)}.range-panel svg{display:block;width:100%;height:auto}.range-axis{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:.5rem}.range-key{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.1rem;font-family:var(--font-mono);font-size:.72rem;color:var(--fg-2)}.range-key .k::before{content:'';display:inline-block;width:1.4rem;height:0;border-top:2.5px solid var(--dim);vertical-align:middle;margin-right:.5rem}.range-key .k.us::before{border-color:var(--accent)}.range-note{font-family:var(--font-mono);font-size:.74rem;color:var(--fg-2);line-height:1.7;margin-top:1.1rem;max-width:62rem}.range-lbl{font-family:var(--font-mono);font-size:10.5px;fill:var(--dim);letter-spacing:.04em}.range-us{stroke:var(--accent);stroke-width:2.8;fill:none;stroke-linecap:round}.range-op{stroke:var(--dim);stroke-width:1.6;fill:none;stroke-linecap:round;opacity:.85}.range-op.d{stroke-dasharray:5 5}.range-gl{stroke:var(--rule);stroke-width:1}.range-ylab{font-family:var(--font-mono);font-size:9.5px;fill:var(--dim);letter-spacing:.1em}
 @media(max-width:700px){#benchmarks .mt-l .pend{font-size:.56rem;letter-spacing:.03em}}.rv-switch{margin-top:1.1rem}.rv-switch+.rv{margin-top:.9rem}</style>
 <style>/*COMPOUNDS*/.cmp-row{margin-top:clamp(2.75rem,5vw,4rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--rule)}.cmp-h{font-family:var(--font-display);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:500;line-height:1.15;letter-spacing:.01em;color:var(--fg);margin:0}.cmp-sub{color:var(--fg-2);margin:.8rem 0 0;max-width:52rem;line-height:1.6}.cmp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.9rem}.cmp3-item{padding:0 1.5rem}.cmp3-item:first-child{padding-left:0}.cmp3-item+.cmp3-item{border-left:1px solid var(--rule)}.cmp3 h4{font-family:var(--font-display);font-size:1.15rem;font-weight:500;letter-spacing:.03em;color:var(--fg);margin:0 0 .6rem}.cmp3 h4 i{display:block;font:500 .72rem var(--font-mono);letter-spacing:.16em;color:var(--accent);font-style:normal;margin-bottom:.5rem}.cmp3 p{margin:0;color:var(--fg-2);line-height:1.6}@media (max-width:860px){.cmp3{grid-template-columns:minmax(0,1fr);gap:1.3rem}.cmp3-item,.cmp3-item:first-child{padding:1.3rem 0 0}.cmp3-item:first-child{padding-top:0}.cmp3-item+.cmp3-item{border-left:0;border-top:1px solid var(--rule)}}</style>
-<style>/*NAV-PAPER (owner, 21 Nov): the paper's menu button is the outlined twin of the platform button*/body .top nav .nav-cta.nav-paper{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:calc(.55rem - 1px) calc(1rem - 1px)}body .top nav .nav-cta.nav-paper:hover,body .top nav .nav-cta.nav-paper:focus-visible{background:rgba(201,160,97,.12);color:var(--accent);outline:none}</style>
 <style>/*MOBILE-HERO (owner, 21 Nov): on narrow screens the header lockup is the only logo (no second, circled P in the hero), the hero no longer stretches to the full screen height, and the headline follows the tagline directly*/@media (max-width:760px){.hero.hero-screen{min-height:0;align-content:start;padding-block:.35rem 1.6rem;gap:.8rem}.hero.hero-screen .emblem{display:none}.hero.hero-screen .hero-brand{margin:0;padding:0;transform:none;max-width:none;width:100%;justify-self:start}.hero.hero-screen .motto{margin:0;text-align:left;max-width:none;font-size:.68rem}.hero.hero-screen .hero-main{padding-top:0;gap:.9rem}.hero-scroll{display:none}}</style>
 <style>
 /*MOBILE-CLEAN (owner 22 Nov: de-slop the phone page; reference rizal.co): phones only, desktop untouched.
@@ -807,12 +804,11 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
   Paper and Platform buttons in the header; badges as outlined chips; a bronze bar over the headline; the emblem at the bottom. */
 @media (max-width:760px){
   body .top{flex-wrap:nowrap;gap:10px;padding-block:14px}
-  body .top .brand img{height:1.9rem}
-  body .top .brand b{font-size:.95rem;letter-spacing:.26em}
+  body .top .brand{font-size:.95rem}
   body .top nav{display:flex!important;flex-wrap:nowrap;gap:6px;margin-left:auto}
-  body .top nav a:not(.nav-cta){display:none}
+  body .top nav a[href^="#"]{display:none}
   body .top nav .nav-cta{padding:7px 10px;font-size:10.5px;letter-spacing:.12em;white-space:nowrap}
-  body .top nav .nav-cta.nav-paper{padding:6px 9px}
+  body .top nav a:not(.nav-cta){padding:6px 3px;white-space:nowrap}
   body .top nav .nc-long{display:none}
   body .hero.hero-screen{display:flex!important;flex-direction:column;min-height:calc(100svh - 59px)!important;padding-block:26px 14px!important;gap:0!important}
   body .hero.hero-screen .hero-main{order:1}
@@ -827,8 +823,7 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
   body .hero .hero-status>b{border-color:var(--accent)}
 }
 @media (max-width:359px){
-  body .top .brand img{height:1.6rem}
-  body .top .brand b{font-size:.8rem;letter-spacing:.22em}
+  body .top .brand{font-size:.8rem}
   body .hero.hero-screen h1.order-claim{font-size:30px!important}
 }
 /*MOBILE-REVEAL*/@media (max-width:760px){.mrv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.mrv.mrv-in{opacity:1;transform:none}}
@@ -856,7 +851,7 @@ body .top.top-hide:focus-within{transform:none}
 }
 /*STEPPER (owner 22 Nov): desktop section stepper in the right margin, visible from the first screen; the header keeps only Paper and Platform*/
 @media (min-width:761px){
-  body .top nav a:not(.nav-cta){display:none}
+  body .top nav a[href^="#"]{display:none}
   .stepper{position:fixed;right:calc(max(var(--gut),env(safe-area-inset-right,0px)) / 2);top:50%;transform:translate(50%,-50%);z-index:30;
     display:flex;flex-direction:column;align-items:flex-end;gap:6px;opacity:0;pointer-events:none;transition:opacity .35s ease}
   .stepper.on{opacity:1;pointer-events:auto}
@@ -936,16 +931,15 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 
 <div class="grid-top" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="#" aria-label="Protocolis"><img src="glyph.svg" alt=""><b aria-hidden="true">rotocolis</b></a>
+  <a class="brand" href="/" aria-label="Protocolis home">PROTOCOLIS</a>
   <nav aria-label="Sections" style="flex-wrap:wrap;justify-content:flex-end">
     <a href="#demo">demonstration</a>
     <a href="#benchmarks">benchmarks</a>
     <a href="#how">engine</a>
     <a href="#compare">comparisons</a>
-    <a class="nav-cta nav-paper" href="paper/"><span class="nc-long">arXiv </span>paper</a>
-    <a class="nav-cta nav-paper" href="api/">API</a>
-    <a class="nav-cta nav-paper" href="https://api.protocolis.co/login">Sign in</a>
-    <a class="nav-cta" href="https://api.protocolis.co/signup">Get a key</a>
+    <a href="paper/"><span class="nc-long">arXiv </span>paper</a>
+    <a href="api/">API pricing</a>
+    <a class="nav-cta" href="https://api.protocolis.co/login">Sign in</a>
   </nav>
 </header>
 
@@ -954,7 +948,7 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
     <h1 class="order-claim"><span class="h1-a">The just-in-time <span class="keep-together-desktop">compiler <span class="keep-together">for the web.</span></span></span><br class="h1-br"><span class="h1-b">It checks the result,<br class="desk-br"> <span class="keep-together-desktop">not the <span class="keep-together">click.</span></span></span></h1>
     <div class="hero-foot">
       <p class="hero-line">Protocolis turns a live site into operations an AI agent can call on its first visit, with no adapter and no setup, then reads the page back to confirm what changed.</p>
-      <div class="hero-actions"><a class="hero-status" href="https://api.protocolis.co/signup"><b>Get a key</b></a><a class="hero-status" href="api/"><span>API and pricing</span></a><a class="hero-status" href="paper/"><span>Paper</span></a></div>
+      <div class="hero-actions"><a class="hero-status" href="https://api.protocolis.co/login"><b>Get a key</b></a><a class="hero-status" href="api/"><span>API pricing</span></a><a class="hero-status" href="paper/"><span>Paper</span></a></div>
     </div>
   </div>
   <div class="hero-brand">
