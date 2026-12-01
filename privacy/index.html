@@ -130,7 +130,7 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 <main class="policy">
 
 <h1>Privacy Policy</h1>
-<p><strong>Last updated: 30 November 2026</strong></p>
+<p><strong>Last updated: 1 December 2026</strong></p>
 
 <p class="lead">This policy says what Protocolis LLC, a New York limited liability company ("Protocolis", "we"), collects when you use the Protocolis service at <code>api.protocolis.co</code> and the website at <code>protocolis.co</code>, and what we do with it.</p>
 
@@ -142,11 +142,12 @@ footer { max-width: var(--frame); margin: auto; padding: 1.5rem var(--gutter); b
 <tr><td>A record of each charge and each credit: amount, time, the member's email, and a task reference number</td><td>To keep your balance right and answer billing questions</td><td>For as long as tax and accounting rules require</td></tr>
 <tr><td>For each card payment: the amount and Stripe's reference for it</td><td>To add the credit once and only once</td><td>The same</td></tr>
 <tr><td>For each task: whether it finished, the reason if it did not, how long it took, and its cost</td><td>To charge correctly and to operate the service</td><td>30 days in our operating logs</td></tr>
+<tr><td>For each task: a task number and the answer it returned, readable only by the member who sent it and the team's administrators</td><td>So an answer lost to a dropped connection can be fetched again, and a repeated request is not run or charged twice</td><td>Readable for 24 hours, then erased from storage, usually within a further day</td></tr>
 </table>
 
 <h2 id="process">What we process but do not keep</h2>
 <ul>
-<li><strong>The words of your task, the pages the browser visits, and the result.</strong> They are used to carry out the task and return the answer to you. They are not written to our database or our operating logs. Working files a task leaves on the machine that ran it are discarded when that machine stops, which happens automatically when it is idle.</li>
+<li><strong>The words of your task and the pages the browser visits.</strong> They are used to carry out the task and return the answer to you. They are not written to our database or our operating logs. The answer itself can be fetched again for 24 hours, as the table above says, and if an answer quotes your task those quoted words are kept with it. Working files a task leaves on the machine that ran it are discarded when that machine stops, which happens automatically when it is idle.</li>
 <li><strong>Card details.</strong> You type them on Stripe's own page. We never see or store them.</li>
 </ul>
 
