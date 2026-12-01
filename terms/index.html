@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Service | Protocolis</title>
+<meta name="description" content="The agreement for using the Protocolis API: teams and keys, $0.10 for a finished task, what is not allowed, results, liability and New York law.">
+<link rel="canonical" href="https://protocolis.co/terms/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Protocolis"><meta property="og:url" content="https://protocolis.co/terms/">
+<meta property="og:title" content="Protocolis: Terms of Service"><meta property="og:description" content="The agreement for using the Protocolis API: teams and keys, $0.10 for a finished task, what is not allowed, results, liability and New York law.">
+<link rel="icon" type="image/svg+xml" href="../glyph.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0e0e0e;--bg-2:#161616;--fg:#ece8df;--fg-2:#c3beb2;--dim:#8c887f;--rule:rgba(236,232,223,.14);--accent:#c9a061;--accent-ink:#0e0e0e}
+@media (prefers-color-scheme:light){:root{--bg:#eef0f3;--bg-2:#ffffff;--fg:#17191d;--fg-2:#45474c;--dim:#646a73;--rule:rgba(23,30,45,.13);--accent:#8f6a2c;--accent-ink:#ffffff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg-2);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:880px;margin:0 auto;padding:1.4rem 1.25rem}
+header a.home{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.06em;color:var(--fg);text-decoration:none;font-size:1.05rem}
+header nav{display:flex;gap:1.1rem;flex-wrap:wrap;font:500 .78rem "JetBrains Mono",monospace;text-transform:lowercase}
+header nav a{color:var(--dim);text-decoration:none}header nav a:hover{color:var(--fg)}
+main{max-width:880px;margin:0 auto;padding:1rem 1.25rem 6rem}
+h1{font:600 clamp(1.9rem,4.6vw,2.9rem)/1.12 "Cinzel",serif;color:var(--fg);margin:2.2rem 0 1rem;letter-spacing:.01em}
+h2{font:600 1.35rem/1.25 "Cinzel",serif;color:var(--fg);margin:3.4rem 0 .8rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+h3{font:600 1rem/1.3 "Instrument Sans",sans-serif;color:var(--fg);margin:1.6rem 0 .4rem}
+p{margin:.7rem 0}.lead{font-size:1.15rem;color:var(--fg)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.5rem 0 .5rem}
+.btn{display:inline-block;padding:.7rem 1.15rem;border:1px solid var(--accent);border-radius:4px;font:500 .85rem "JetBrains Mono",monospace;text-decoration:none;color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.price{display:flex;gap:2.5rem;flex-wrap:wrap;margin:1.2rem 0;padding:1.3rem 1.4rem;background:var(--bg-2);border:1px solid var(--rule);border-radius:6px}
+.price div{font-size:.92rem;color:var(--dim);max-width:15rem}.price strong{display:block;font:600 1.9rem/1.2 "Cinzel",serif;color:var(--fg)}
+pre{background:var(--bg-2);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.1rem;overflow-x:auto;font:400 .82rem/1.55 "JetBrains Mono",monospace;color:var(--fg)}
+code{font:400 .86em "JetBrains Mono",monospace;color:var(--fg)}
+table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.93rem}
+th,td{text-align:left;padding:.55rem .9rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--fg);font-weight:600;white-space:nowrap}td:first-child{min-width:5.2rem}td code{overflow-wrap:anywhere}
+ul{padding-left:1.2rem;margin:.6rem 0}li{margin:.3rem 0}
+.note{border-left:2px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:1.1rem 0;color:var(--fg-2)}
+footer{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--dim)}
+pre{max-width:100%}main,header,footer{min-width:0}html,body{overflow-x:hidden}
+</style></head>
+<body>
+<header>
+<a class="home" href="../">Protocolis</a>
+<nav aria-label="Policies"><a href="../api/">api and pricing</a><a href="../terms/">terms</a><a href="../privacy/">privacy</a><a href="../refunds/">refunds</a></nav>
+</header>
+<main>
+
+<h1>Terms of Service</h1>
+<p><strong>Last updated: 30 November 2026</strong></p>
+
+<p class="lead">These terms are an agreement between Protocolis LLC, a New York limited liability company ("Protocolis", "we"), and the person or company that creates a team on the Protocolis service ("you"). By creating a team or using an API key you accept them.</p>
+
+<h2 id="service">1. The service</h2>
+<p>Protocolis runs web tasks through an API. Your program sends a task in plain words. Our hosted browser carries it out on the public web and returns a result. The service address is <code>https://api.protocolis.co</code>. How to use it and what it costs are described on the <a href="../api/">API and pricing page</a>.</p>
+
+<h2 id="teams">2. Teams, members and keys</h2>
+<ul>
+<li>A team is created by an administrator, who invites members by email. Each member gets their own API key.</li>
+<li>You are responsible for everything done with your team's keys. Keep them secret. An administrator can remove a member at any time, which cancels that member's keys.</li>
+<li>You must give a working email address, and you must have the authority to bind the company you sign up for.</li>
+</ul>
+
+<h2 id="price">3. Price and payment</h2>
+<ul>
+<li><strong>A finished task costs $0.10. A task that does not finish costs nothing.</strong></li>
+<li>Each new team gets $1.00 of credit once, free.</li>
+<li>After that you buy credit in advance by card, between $10 and $1,000 a purchase. Card payments are handled by Stripe. We never receive your card number.</li>
+<li>Each finished task is taken from your credit. When your credit runs out, tasks are refused until you add more. We do not bill you afterwards and there is no subscription.</li>
+<li>Credit does not expire while your team's account is open.</li>
+<li>We may change prices for credit you have not yet bought, with at least 14 days' notice on the pricing page. Credit already bought is spent at the price in force when you bought it.</li>
+<li>We may limit how many unfinished tasks a team can send in a day, so that the free part is not abused.</li>
+<li>Refunds are described in the <a href="../refunds/">refund policy</a>, which is part of these terms.</li>
+</ul>
+
+<h2 id="use">4. What you may not do</h2>
+<p>You may not use the service to:</p>
+<ul>
+<li>break the law, or get into any system, account or data you have no right to;</li>
+<li>attack, overload or probe a website, or get around a site's security or access controls;</li>
+<li>send spam, create accounts in bulk, or post content on other people's behalf without their agreement;</li>
+<li>collect personal information about people in a way the law does not allow;</li>
+<li>resell the service as your own without our written agreement.</li>
+</ul>
+<p>You are responsible for having the right to do what you ask the service to do, including under the terms of the websites your tasks visit. We may refuse a task, and we may suspend a team that breaks this section.</p>
+
+<h2 id="results">5. Results</h2>
+<p>The service uses AI models to decide what to do on a page. <strong>Results can be wrong or incomplete.</strong> Check a result before you rely on it for anything that matters. A task counted as finished is charged even if you later find the result unsatisfactory; the <a href="../refunds/">refund policy</a> says what we do about that.</p>
+
+<h2 id="availability">6. Availability</h2>
+<p>We work to keep the service running, but we do not promise that it is always available, that every website can be reached, or that a given task can be finished. Some websites block automated visitors.</p>
+
+<h2 id="content">7. Your content and ours</h2>
+<p>What you send and what comes back is yours. You give us permission to process it only as needed to run the task and operate the service; the <a href="../privacy/">privacy policy</a> says how. The service, its software and its name remain ours.</p>
+
+<h2 id="ending">8. Ending</h2>
+<p>You may stop using the service at any time. We may suspend or close a team that breaks these terms, with notice where that is practical. If we close the service, we will refund unused credit you paid for.</p>
+
+<h2 id="liability">9. Limits of liability</h2>
+<p>The service is provided as it is. To the extent the law allows, we are not liable for indirect or consequential loss, lost profit or lost data, and our total liability to you for any claim is limited to the amount you paid us in the three months before the claim arose.</p>
+
+<h2 id="changes">10. Changes to these terms</h2>
+<p>We may change these terms. We will post the new version here with its date and, for a change that matters, email team administrators at least 14 days before it applies. Using the service after that date means you accept it.</p>
+
+<h2 id="law">11. Law and contact</h2>
+<p>These terms are governed by the laws of the State of New York, United States. Questions and legal notices: <a href="mailto:hello@protocolis.co">hello@protocolis.co</a>, or Protocolis LLC, 143 Main Street, Huntington, NY 11743, United States.</p>
+
+</main>
+<footer>Protocolis LLC · 143 Main Street, Huntington, NY 11743, United States · <a href="../">protocolis.co</a> · <a href="../terms/">Terms</a> · <a href="../privacy/">Privacy</a> · <a href="../refunds/">Refunds</a></footer>
+</body></html>

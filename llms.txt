@@ -58,6 +58,7 @@ Protocolis is offered as a hosted API. One request carries a web task in plain w
 - Limits: 110 seconds a task; one task at a time for each person; pages that need a sign-in, and tasks that create an account on a site, are not available on the hosted service yet; a password is never accepted inside a task.
 - Teams: one company is one team; an admin invites staff by email and each person gets their own key. Console: https://api.protocolis.co/team
 - Full reference: https://protocolis.co/api/
+- Terms of service: https://protocolis.co/terms/ ; privacy policy: https://protocolis.co/privacy/ ; refund policy: https://protocolis.co/refunds/ . The seller is Protocolis LLC (New York).
 
 ## Materials and contact
 
