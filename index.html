@@ -76,7 +76,6 @@ footer .fk{margin-left:auto;max-width:38rem;text-align:right;font-family:var(--f
 .chip.acquisition-status.is-glimmering::after{animation:acquisition-glimmer 6s ease-in-out infinite}
 @keyframes acquisition-glimmer{0%{transform:translateX(-160%) skewX(-20deg);opacity:0}3%{opacity:1}20%{transform:translateX(350%) skewX(-20deg);opacity:0}100%{transform:translateX(350%) skewX(-20deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.chip.acquisition-status.is-glimmering::after{animation:none}}
-@media(prefers-reduced-motion:reduce){.motto .cur{animation:none}}
 
 .chip.patent-status{border-color:rgba(236,232,223,.6)}
 a.chip{color:inherit;text-decoration:none;transition:background-color .2s,color .2s,border-color .2s}
@@ -927,6 +926,14 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 @media (max-width:760px){body .hero .hero-line{font-size:15px!important}}
 .hero .hero-actions .hero-status span{color:inherit}
 </style>
+<style>/*MENU-SEC (owner 1 Dec 2026): the restaurant explanation sits right under the hero; the mode cards moved below the benchmarks. */
+.menu-sec{padding-block:clamp(2.75rem,5vw,4.5rem);border-bottom:0}
+.menu-sec .menu-wrap{max-width:54rem}
+.menu-lede{color:var(--fg-2);font-size:1.12rem;line-height:1.65;margin-top:1.1rem}
+/* the cards used to sit above "verified" with no rule under them; below the benchmarks they need their own */
+#modes{border-bottom:1px solid var(--rule)!important;padding-bottom:clamp(3rem,6vw,5rem)!important}
+@media (max-width:760px){.menu-lede{font-size:1rem}}
+</style>
 </head>
 <body>
 
@@ -959,20 +966,14 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
     <p class="brand-cap motto motto-cap" aria-hidden="true">The just-in-time compiler for the web.</p>
     <p class="motto desktop-motto">Solid-state browsing</p>
   </div>
-  <a class="hero-scroll" href="#modes" aria-label="Scroll to the next section">scroll &darr;</a>
+  <a class="hero-scroll" href="#menu" aria-label="Scroll to the next section">scroll &darr;</a>
 </section>
 
-<section class="sec modes-sec" id="modes">
-  <div>
-    <h2>Speed without the trade.</h2>
-    <div class="modes-row">
-      <dl class="modes">
-      <div class="m-adaptive"><dt>Protocolis Adaptive<span class="rec">Recommended</span></dt><dd><span class="mtag">An automatic transmission for browsing agents.</span><b>Faster than every product we’ve tested. Even cheaper than Standard.</b> <b>Highest measured completion.</b><span class="mode-detail"><b>The default.</b> The same engine as Standard decides, step by step and from its own evidence, how much model each step needs: a small choice model takes the routine steps, and the agent's model takes the rest.</span></dd></div>
-      <div class="m-standard"><dt>Protocolis Standard</dt><dd><b>The fastest and cheapest full-model agent mode we’ve ever measured.</b> <b>Highest measured completion.</b> Only Protocolis Adaptive costs less.<span class="mode-detail"><b>Nothing between your agent and the page but compiled operations.</b> Standard lets you evaluate the engine without Adaptive’s helper models. The same engine as Adaptive; the one difference is that your agent’s model makes every pick, with no choice model and no second agent.</span></dd></div>
-      <div class="modes-span" role="note"><span>One engine, two modes</span></div>
-      </dl>
-      <div class="modes-why"><h3>The trade the others make</h3><p><span class="d-txt">Every other agent makes you shift gears yourself. Browser Use ships its own agent, a flash mode, a tools mode and a hosted Ultrafast; the faster the mode, the fewer tasks it finishes. So you pick a full mode for hard tasks and a fast one for easy ones, and pay for the wrong choice either way. Protocolis Adaptive is one mode that shifts on its own: step by step, the engine’s evidence decides whether a small choice model is enough or the agent’s model is needed. No fast mode, no full mode, and no trade. Measured against Browser Use, Browserbase’s Stagehand, Microsoft’s Playwright MCP and Jev Ultrafast on the same model and tasks.</span><span class="m-txt">Other agents make you shift gears: a full mode for hard tasks, a fast one for easy ones, and you pay for the wrong pick either way. Protocolis Adaptive shifts on its own, step by step. No fast mode, no full mode, no trade. Measured against Browser Use, Stagehand, Playwright MCP and Jev Ultrafast, same model, same tasks.</span></p></div>
-    </div>
+<section class="sec menu-sec" id="menu">
+  <div class="menu-wrap">
+    <div class="rail">what it is</div>
+    <h2>A menu, not a kitchen.</h2>
+    <p class="menu-lede">Other agents are sent into the kitchen: they look at the page, think, act and look again, working out every step on their own. Protocolis hands your agent a menu. It orders by name, and it gets back a receipt: a checked record of what actually happened on the page.</p>
   </div>
 </section>
 
@@ -1279,6 +1280,20 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 </section>
 
 <section class="sec" id="benchmarks" data-bview="tables"><script>/*BVIEW-PREF*/try{var v=localStorage.getItem('pc-bview');if(document.currentScript.parentNode.hasAttribute('data-grid-held'))v='tables';if(v==='grid'||v==='tables')document.currentScript.parentNode.setAttribute('data-bview',v)}catch(e){}</script><div class="head ts-head"><div class="rail bv-rail"><b>02</b><div class="ts-controls bv-controls"><div class="ts-tabs bv-switch" role="group" aria-label="Benchmark view"><button type="button" data-bview="tables" aria-pressed="true" aria-controls="taskset-benchmarks">Detailed benchmarks</button><button type="button" data-bview="grid" aria-pressed="false" aria-controls="bench-grid">System strengths</button></div></div></div><h2 class="ts-sr">Every leading agent stack. One chart.</h2><div class="ts-headside"><div class="ts-controls"><div class="ts-tiers" aria-label="Model tier"><button type="button" data-tier="glm" aria-pressed="false">Small</button><button type="button" data-tier="grok" aria-pressed="true">Strong</button><button type="button" data-tier="opus" aria-pressed="false">Frontier</button></div><div class="ts-tabs" aria-label="Task set"><button type="button" data-taskset="short" aria-pressed="true">Short<small>20 tasks</small></button><button type="button" data-taskset="medium" aria-pressed="false">Medium<small>40 tasks</small></button><button type="button" data-taskset="long" aria-pressed="false">Long<small>20 tasks</small></button></div></div></div></div><div id="taskset-benchmarks"><div id="ts-content" aria-live="polite">Loading benchmark records…</div><noscript>Enable JavaScript to select a task set and view its run records.</noscript></div><figure class="gr" id="bench-grid"><figcaption><b>System strengths</b><span>tasks completed · every model size and task length</span></figcaption><div class="gr-scroll"><table id="bench-grid-table" aria-label="Tasks completed by system, task length and model size"></table></div><p class="gr-note">Each cell is the share of tasks completed, brighter for more; a dash means not measured. <b>Lowest</b> is a system's weakest measured cell; <b>Cells</b> is how many of the nine it was measured in. † the test kit ran with challenge handling off. Point at a cell for its numbers; pick it to open that cell in the detailed tables.</p></figure><p class="range-note bench-records">Records: <a href="benchmark-tasksets/replication/">the tasks, the outcome of every run and the judging rules</a> · <a href="benchmark-tasksets/replication/protocolis-replication-kit.zip" download>download the kit</a> · <a href="paper/">read the paper (coming soon to arXiv)</a></p></section>
+
+<section class="sec modes-sec" id="modes">
+  <div>
+    <h2>Speed without the trade.</h2>
+    <div class="modes-row">
+      <dl class="modes">
+      <div class="m-adaptive"><dt>Protocolis Adaptive<span class="rec">Recommended</span></dt><dd><span class="mtag">An automatic transmission for browsing agents.</span><b>Faster than every product we’ve tested. Even cheaper than Standard.</b> <b>Highest measured completion.</b><span class="mode-detail"><b>The default.</b> The same engine as Standard decides, step by step and from its own evidence, how much model each step needs: a small choice model takes the routine steps, and the agent's model takes the rest.</span></dd></div>
+      <div class="m-standard"><dt>Protocolis Standard</dt><dd><b>The fastest and cheapest full-model agent mode we’ve ever measured.</b> <b>Highest measured completion.</b> Only Protocolis Adaptive costs less.<span class="mode-detail"><b>Nothing between your agent and the page but compiled operations.</b> Standard lets you evaluate the engine without Adaptive’s helper models. The same engine as Adaptive; the one difference is that your agent’s model makes every pick, with no choice model and no second agent.</span></dd></div>
+      <div class="modes-span" role="note"><span>One engine, two modes</span></div>
+      </dl>
+      <div class="modes-why"><h3>The trade the others make</h3><p><span class="d-txt">Every other agent makes you shift gears yourself. Browser Use ships its own agent, a flash mode, a tools mode and a hosted Ultrafast; the faster the mode, the fewer tasks it finishes. So you pick a full mode for hard tasks and a fast one for easy ones, and pay for the wrong choice either way. Protocolis Adaptive is one mode that shifts on its own: step by step, the engine’s evidence decides whether a small choice model is enough or the agent’s model is needed. No fast mode, no full mode, and no trade. Measured against Browser Use, Browserbase’s Stagehand, Microsoft’s Playwright MCP and Jev Ultrafast on the same model and tasks.</span><span class="m-txt">Other agents make you shift gears: a full mode for hard tasks, a fast one for easy ones, and you pay for the wrong pick either way. Protocolis Adaptive shifts on its own, step by step. No fast mode, no full mode, no trade. Measured against Browser Use, Stagehand, Playwright MCP and Jev Ultrafast, same model, same tasks.</span></p></div>
+    </div>
+  </div>
+</section>
 
 <section class="sec arch-sec" id="how" aria-label="How Protocolis works">
   <div class="arch">
@@ -1715,8 +1730,8 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
       line.style.minHeight='';
       line.removeAttribute('aria-label');
     }
-    /* Owner, 1 Dec 2026: the line types for every visitor. Under reduced motion only the blinking caret and the
-       light sweep stay off (CSS); text appearing letter by letter is not the movement that setting guards against. */
+    /* Owner, 1 Dec 2026: the line types for every visitor, with a blinking cursor that stays about four seconds
+       after the last letter and then goes. Under reduced motion only the light sweep stays off (CSS). */
     const line=phone.matches?caption:latin;
     const text=originals.get(line);
     const words=text.split(' ').map(word=>Object.assign(document.createElement('span'),{textContent:word}));
