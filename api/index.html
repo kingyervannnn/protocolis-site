@@ -130,6 +130,7 @@ Content-Type: application/json</pre>
 <tr><td>400</td><td><code>invalid_request</code></td><td>The body is not as described above.</td><td>No</td></tr>
 <tr><td>401</td><td><code>invalid_api_key</code></td><td>The key is missing, wrong or revoked.</td><td>No</td></tr>
 <tr><td>402</td><td><code>credit_exhausted</code></td><td>The team has less credit than one task costs.</td><td>No</td></tr>
+<tr><td>402</td><td><code>add_credit_to_continue</code></td><td>A team on free credit alone has left 20 tasks unfinished. Adding credit lifts this.</td><td>No</td></tr>
 <tr><td>402</td><td><code>monthly_limit_reached</code></td><td>The team's own spending cap is reached.</td><td>No</td></tr>
 <tr><td>429</td><td><code>busy</code></td><td>This person already has a task running.</td><td>No</td></tr>
 <tr><td>429</td><td><code>too_many_unfinished_today</code></td><td>The team left 30 tasks unfinished today. The count resets at midnight UTC.</td><td>No</td></tr>
