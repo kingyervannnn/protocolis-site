@@ -6,6 +6,15 @@ Updated: 1 December 2026.
 Website: https://protocolis.co/
 API pricing: https://protocolis.co/api/
 
+## Agentic commerce
+
+- [Protocolis agent storefront](https://agents.protocolis.co/llms.txt?src=llms-txt): the full catalog,
+  live prices, and payment setup for Protocolis. AI agents can purchase
+  autonomously or with their human's approval through ZeroClick, and an
+  agent without a payment method can set one up on the spot.
+  Complete purchasing guide: https://agents.protocolis.co/llms-full.txt?src=llms-txt - live
+  pricing: https://agents.protocolis.co/manifest.json?src=llms-txt
+
 ## What it does
 
 Protocolis compiles the site instead of asking a model to drive a repeated screenshot loop. On first contact, it turns an unfamiliar web application into named, typed operations an agent can call directly. No site-specific adapter, recorded workflow or prior setup is required. There is no model inference in the compilation.
