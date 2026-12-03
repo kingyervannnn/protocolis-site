@@ -299,10 +299,15 @@ footer { max-width: none; margin: 0; }
   "verified": true,
   "elapsedMs": 7029,
   "runId": "0f3a9c1e5b7d4e2a8c6f1b3d5e7a9c0b",
+  "stopReason": null,
+  "steps": [
+    {"sequence": 1, "kind": "navigate", "elapsedMs": 812},
+    {"sequence": 2, "kind": "read", "elapsedMs": 2140}
+  ],
   "chargedUsd": 0.1,
   "taskId": "task_5f0c2a9b7e1d4c3a8b6f0e2d"
 }</pre>
-<p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>chargedUsd</code> is what this request cost your team. <code>taskId</code> is the task's number: with it you can fetch the answer again for 24 hours.</p>
+<p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>stopReason</code> is <code>null</code> when the task finished; otherwise it says why it stopped (see <a href="#stop-reasons">Why a task stopped</a>). <code>steps</code> lists what the engine did, in order. <code>chargedUsd</code> is what this request cost your team. <code>taskId</code> is the task's number: with it you can fetch the answer again for 24 hours.</p>
 </details></li>
 </ol>
 </section>
@@ -352,16 +357,36 @@ Content-Type: application/json</pre>
 <table>
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><code>outcome</code></td><td><code>done</code>, <code>failed</code>, <code>handback</code> (the engine stopped and says why), <code>cancelled</code> or <code>timeout</code>.</td></tr>
+<tr><td><code>outcome</code></td><td><code>done</code>, <code>failed</code>, <code>handback</code> (the engine stopped without an answer), <code>cancelled</code> or <code>timeout</code>. <code>stopReason</code> says why.</td></tr>
 <tr><td><code>answer</code></td><td>The result as text, or <code>null</code>.</td></tr>
 <tr><td><code>verified</code></td><td><code>true</code>, <code>false</code> or <code>null</code>, as described above.</td></tr>
 <tr><td><code>elapsedMs</code></td><td>How long the task took.</td></tr>
 <tr><td><code>runId</code></td><td>The engine's own reference for the run.</td></tr>
+<tr><td><code>stopReason</code></td><td><code>null</code> when the task finished with an answer. Otherwise one of the words in <a href="#stop-reasons">Why a task stopped</a>.</td></tr>
+<tr><td><code>steps</code></td><td>What the engine did, in order. Each step has its <code>sequence</code> number, its <code>kind</code> (<code>navigate</code>, <code>observe</code>, <code>read</code>, <code>find</code>, <code>click</code>, <code>fill</code>, <code>press</code>, <code>scroll</code>, <code>wait</code>, <code>verify</code>, <code>finish</code>, <code>handback</code>, <code>model</code> or <code>unknown</code>) and <code>elapsedMs</code>, the time since the engine took the task. What a step typed or read is not included. <code>null</code> when the service could not record the steps.</td></tr>
 <tr><td><code>taskId</code></td><td>The task's number. Use it to fetch the answer again, and quote it if you write to us about a task. Also sent as the <code>protocolis-task-id</code> response header.</td></tr>
 <tr><td><code>replayed</code></td><td><code>true</code> only when this reply is the saved answer to an earlier request with the same <code>Idempotency-Key</code>.</td></tr>
 <tr><td><code>chargedUsd</code></td><td><code>0.1</code> when the outcome is <code>done</code> with an answer; otherwise <code>0</code>.</td></tr>
 </tbody>
 </table>
+<h3 id="stop-reasons">Why a task stopped</h3>
+<table>
+<thead><tr><th><code>stopReason</code></th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td><code>step_limit</code></td><td>The task used every step it is allowed (12 by default, 40 at most).</td></tr>
+<tr><td><code>time_limit</code></td><td>The task ran out of time (110 seconds by default, 220 at most).</td></tr>
+<tr><td><code>limit_reached</code></td><td>The task stopped at one of its limits: steps, time, or too many steps without progress. The engine did not say which.</td></tr>
+<tr><td><code>spending_limit</code></td><td>The task reached the most we spend on AI models for one task.</td></tr>
+<tr><td><code>gave_up</code></td><td>The engine stopped without an answer it would stand behind.</td></tr>
+<tr><td><code>blocked</code></td><td>The site showed a check or block page that did not clear.</td></tr>
+<tr><td><code>page_unreadable</code></td><td>The page could not be read.</td></tr>
+<tr><td><code>page_changed</code></td><td>The page changed while the task ran.</td></tr>
+<tr><td><code>cancelled</code></td><td>The task was cancelled.</td></tr>
+<tr><td><code>engine_error</code></td><td>Our engine failed. The fault is on our side.</td></tr>
+<tr><td><code>unknown</code></td><td>The service was not told why.</td></tr>
+</tbody>
+</table>
+<p>A task that did not finish is not charged, whatever the reason. New words may be added to this list, so treat a word you do not know as <code>unknown</code>.</p>
 <h3 id="retries">Retries</h3>
 <p>A task can take a while, and a connection can drop before the reply arrives. Send an <code>Idempotency-Key</code> with the request, and if you get no reply, send the same request again with the same key.</p>
 <table>
@@ -376,7 +401,7 @@ Content-Type: application/json</pre>
 <h3 id="fetch">Fetch a task again</h3>
 <pre>GET /v1/task/:taskId
 Authorization: Bearer pk_...</pre>
-<p>Returns <code>taskId</code>, <code>state</code>, <code>outcome</code>, <code>answer</code>, <code>verified</code>, <code>elapsedMs</code>, <code>runId</code>, <code>chargedUsd</code>, <code>createdAt</code> and <code>finishedAt</code>. <code>state</code> is <code>running</code>, one of the outcomes above, or <code>lost</code>: the task did not report back within 5 minutes, it was not charged, and it can be sent again. The person who sent a task and the team's admins can read it, for 24 hours.</p>
+<p>Returns <code>taskId</code>, <code>state</code>, <code>outcome</code>, <code>answer</code>, <code>verified</code>, <code>elapsedMs</code>, <code>runId</code>, <code>stopReason</code>, <code>steps</code>, <code>chargedUsd</code>, <code>createdAt</code> and <code>finishedAt</code>. <code>state</code> is <code>running</code>, one of the outcomes above, or <code>lost</code>: the task did not report back within 5 minutes, it was not charged, and it can be sent again. The person who sent a task and the team's admins can read it, for 24 hours.</p>
 </div>
 <div>
 <h3>Refusals</h3>
