@@ -307,7 +307,7 @@ footer { max-width: none; margin: 0; }
   "chargedUsd": 0.1,
   "taskId": "task_5f0c2a9b7e1d4c3a8b6f0e2d"
 }</pre>
-<p><code>verified</code> is <code>true</code> when the engine read the page back and the page confirmed the result. It is <code>null</code> when no check applied. <code>stopReason</code> is <code>null</code> when the task finished; otherwise it says why it stopped (see <a href="#stop-reasons">Why a task stopped</a>). <code>steps</code> lists what the engine did, in order. <code>chargedUsd</code> is what this request cost your team. <code>taskId</code> is the task's number: with it you can fetch the answer again for 24 hours.</p>
+<p><code>verified</code> has three values. <code>true</code>: the engine checked the answer against the page and the page confirmed it. <code>false</code>: the answer was not confirmed on the page; it may still be right, and <code>false</code> does not say it is wrong. <code>null</code>: no check ran (for example a quick answer, or no answer). <code>stopReason</code> is <code>null</code> when the task finished; otherwise it says why it stopped (see <a href="#stop-reasons">Why a task stopped</a>). <code>steps</code> lists what the engine did, in order. <code>chargedUsd</code> is what this request cost your team. <code>taskId</code> is the task's number: with it you can fetch the answer again for 24 hours.</p>
 </details></li>
 </ol>
 </section>
@@ -359,7 +359,7 @@ Content-Type: application/json</pre>
 <tbody>
 <tr><td><code>outcome</code></td><td><code>done</code>, <code>failed</code>, <code>handback</code> (the engine stopped without an answer), <code>cancelled</code> or <code>timeout</code>. <code>stopReason</code> says why.</td></tr>
 <tr><td><code>answer</code></td><td>The result as text, or <code>null</code>.</td></tr>
-<tr><td><code>verified</code></td><td><code>true</code>, <code>false</code> or <code>null</code>, as described above.</td></tr>
+<tr><td><code>verified</code></td><td><code>true</code>: the engine checked the answer against the page and the page confirmed it. <code>false</code>: not confirmed on the page; it may still be right, and it does not say the answer is wrong. <code>null</code>: no check ran.</td></tr>
 <tr><td><code>elapsedMs</code></td><td>How long the task took.</td></tr>
 <tr><td><code>runId</code></td><td>The engine's own reference for the run.</td></tr>
 <tr><td><code>stopReason</code></td><td><code>null</code> when the task finished with an answer. Otherwise one of the words in <a href="#stop-reasons">Why a task stopped</a>.</td></tr>
