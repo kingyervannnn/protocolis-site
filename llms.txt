@@ -23,7 +23,7 @@ The agent keeps control: it chooses operations, reads results and reasons about 
 
 Self-healing verification adapts as evidence changes. Learned checks are retained while supported and demoted or dropped when the evidence no longer supports them.
 
-A model-blind credential broker handles secrets without putting them in the agent's context. The compiler is model-independent; the agent supplies the reasoning model.
+A model-blind credential broker handles secrets without putting them in the agent's context. The compiler is model-independent. Run on your own machine, your agent supplies the reasoning model; the hosted API brings its own.
 
 ## One engine, two modes
 
@@ -47,6 +47,7 @@ Performance claims describe Protocolis's internal measurements of the products, 
 - [How the engine works](https://protocolis.co/#how): compile, operate and verify.
 - [Feature comparison](https://protocolis.co/#compare): capabilities and the scope of each rating.
 - [Benchmarks](https://protocolis.co/#benchmarks): current results and methodology.
+- Hosted API: 18 of 21 long tasks completed on the paper's judge (measured 5-6 December 2026), against Browser Use Cloud's 12 of 21 on the same tasks and judge.
 
 ## Paying customers and acquisition
 
