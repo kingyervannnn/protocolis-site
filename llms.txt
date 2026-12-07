@@ -47,7 +47,7 @@ Performance claims describe Protocolis's internal measurements of the products, 
 - [How the engine works](https://protocolis.co/#how): compile, operate and verify.
 - [Feature comparison](https://protocolis.co/#compare): capabilities and the scope of each rating.
 - [Benchmarks](https://protocolis.co/#benchmarks): current results and methodology.
-- Hosted API: 18 of 21 long tasks completed on the paper's judge (measured 5-6 December 2026), against Browser Use Cloud's 12 of 21 on the same tasks and judge.
+- Hosted API: 18 of 21 long tasks completed on the paper's judge (runs of 4-5 December 2026), against Browser Use Cloud's 12 of 21 on the same tasks and judge (run 3 December).
 
 ## Paying customers and acquisition
 
