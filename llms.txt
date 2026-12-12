@@ -1,8 +1,8 @@
 # Protocolis
 
-> Solid-state browsing for AI agents. Protocolis is the first universal, self-healing, just-in-time web compiler for AI agents, to the inventor's knowledge and the public systems reviewed. Operational, revenue-generating, patents pending, and offered for outright acquisition.
+> Solid-state browsing for AI agents. Protocolis is the first universal, self-healing, just-in-time web compiler for AI agents, to the inventor's knowledge and the public systems reviewed. The patent-pending engine is available for commercial licensing and outright acquisition.
 
-Updated: 1 December 2026.
+Updated: 12 December 2026.
 Website: https://protocolis.co/
 API pricing: https://protocolis.co/api/
 
@@ -49,9 +49,9 @@ Performance claims describe Protocolis's internal measurements of the products, 
 - [Benchmarks](https://protocolis.co/#benchmarks): current results and methodology.
 - Hosted API: 18 of 21 long tasks completed on the paper's judge (runs of 4-5 December 2026), against Browser Use Cloud's 12 of 21 on the same tasks and judge (run 3 December).
 
-## Paying customers and acquisition
+## Licensing and acquisition
 
-Protocolis is already generating revenue. Its first paying customers are two trucking dispatch offices. It is the work of sole inventor Vahagn Boudakian.
+Companies can license the engine for internal use or negotiate rights to embed it in a product they sell. Work directly with inventor Vahagn Boudakian to evaluate a workflow, integrate the engine and support deployment. [Discuss licensing or acquisition](https://protocolis.co/#acquisition).
 
 The acquisition offer includes the engine, credential broker, patent filings, measurement record and reproduction kit, with a transition period and an optional continuing role for the inventor.
 

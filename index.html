@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Protocolis: solid-state browsing for AI agents</title>
-<meta name="description" content="The just-in-time compiler for the web. It checks the result, not the click. 3.4× faster per completed task than Browser Use, same model: a live site becomes typed, verified operations an agent calls on its first visit. Patent-pending, in production with paying customers. $0.10 for a finished task; an unfinished task costs nothing.">
+<meta name="description" content="The just-in-time compiler for the web. It checks the result, not the click. 3.4× faster per completed task than Browser Use with the same model. Try the Protocolis API or license the engine for your product.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Protocolis">
 <meta property="og:url" content="https://protocolis.co/">
 <meta property="og:title" content="The just-in-time compiler for the web. It checks the result, not the click.">
-<meta property="og:description" content="3.4× faster per completed task than Browser Use, same model. The just-in-time web compiler for AI agents: patent-pending, in production with paying customers. Pay per finished task.">
+<meta property="og:description" content="3.4× faster per completed task than Browser Use with the same model. Give your AI agent verified web operations through the Protocolis API or license the engine for your product.">
 <meta property="og:image" content="https://protocolis.co/media/og-card-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Same task on Cambridge Dictionary: Protocolis on a small model, 28.6 s and correct; Browser Use on GPT-6.1 Sol, 97.2 s and failed.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The just-in-time compiler for the web. It checks the result, not the click.">
-<meta name="twitter:description" content="3.4× faster per completed task than Browser Use, same model. The just-in-time web compiler for AI agents: patent-pending, in production with paying customers. Pay per finished task.">
+<meta name="twitter:description" content="3.4× faster per completed task than Browser Use with the same model. Give your AI agent verified web operations through the Protocolis API or license the engine for your product.">
 <meta name="twitter:image" content="https://protocolis.co/media/og-card-v2.jpg">
 <link rel="icon" type="image/svg+xml" href="glyph.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -484,6 +484,7 @@ a.chip.patent-status:hover,a.chip.patent-status:focus-visible{background:rgb(236
 .stages p{font-size:.98rem;margin-top:.2rem}
 
 /* Contact details sit directly beneath the acquisition paragraph. */
+.acquisition-copy .transition-note{font-size:.95rem;margin-top:1rem}
 .acquisition-contact{margin-top:1.5rem}
 .acquisition-contact .contact-name{color:var(--fg);font-size:1.05rem;font-weight:600}
 .acquisition-contact .mail{margin-top:.45rem}
@@ -924,9 +925,41 @@ body::after{display:none!important}
 <style>/*HERO-LINE-ONE (owner 25 Nov): one paragraph under the headline, smaller type*/
 body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 @media (max-width:760px){body .hero .hero-line{font-size:15px!important}}
-.hero .hero-actions .hero-status span{color:inherit}
+.hero-actions .hero-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hero-link{padding-block:.75rem;font:500 .74rem/1.4 var(--font-mono);letter-spacing:.075em;text-transform:uppercase;text-underline-offset:.35em;text-decoration-color:var(--dim);white-space:nowrap}
+.hero-link:hover,.hero-link:focus-visible{color:var(--accent);text-decoration-color:currentColor}
+@media (max-width:760px){
+  .hero-actions{gap:.25rem clamp(.65rem,3vw,1.25rem)}
+  .hero-actions a{font-size:clamp(.75rem,3.3vw,.9rem);font-family:var(--font-body);font-weight:600;letter-spacing:0;text-transform:none}
+  .hero-actions .hero-cta{padding:.75rem .85rem}
+}
 </style>
-<style>/*MENU-SEC (owner 1 Dec 2026): the restaurant explanation sits right under the hero; the mode cards moved below the benchmarks. */
+<style>
+/* Native radios keep every invoice outcome available without scripting. */
+.invoice-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.75rem,5vw,4.5rem);border-top:1px solid var(--rule)}
+.invoice-example .sub{max-width:34rem}
+.invoice-example fieldset{min-width:0;margin:0;padding:0;border:0}
+.invoice-example legend{padding:0}
+.invoice-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.invoice-picker input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.invoice-picker label{display:grid;place-items:center;min-height:44px;padding:.5rem 0;cursor:pointer;color:var(--fg-2);border-bottom:2px solid var(--rule);font:500 clamp(.75rem,1.2vw,.92rem) var(--font-mono)}
+.invoice-picker label:hover{color:var(--fg)}
+.invoice-picker input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.invoice-picker input:checked+label{background:var(--accent-wash);color:var(--accent);border-color:currentColor}
+.invoice-results{grid-column:1/-1;display:grid;margin-top:1.5rem}
+.invoice-results dl{grid-area:1/1;margin:0;visibility:hidden}
+.invoice-results dd{margin:.25rem 0 1rem}
+.invoice-results dd:last-child{margin-bottom:0}
+#invoice-submitted:checked~.invoice-results #result-submitted,
+#invoice-rejected:checked~.invoice-results #result-rejected,
+#invoice-unconfirmed:checked~.invoice-results #result-unconfirmed{visibility:visible}
+@media (max-width:860px){
+  .invoice-example{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .invoice-example .sub,.invoice-results dd{font-size:15px;line-height:1.55}
+}
+@media (max-width:359px){.invoice-picker label{font-size:.7rem}}
+</style>
+<style>/*MENU-SEC: the restaurant explanation precedes the verification examples. */
 .menu-sec{padding-block:clamp(2.75rem,5vw,4.5rem);border-bottom:0}
 .menu-sec .menu-wrap{max-width:54rem}
 .menu-lede{color:var(--fg-2);font-size:1.12rem;line-height:1.65;margin-top:1.1rem}
@@ -975,8 +1008,12 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
   <div class="hero-main">
     <h1 class="order-claim"><span class="h1-a">The just-in-time <span class="keep-together-desktop">compiler <span class="keep-together">for the web.</span></span></span><br class="h1-br"><span class="h1-b">It checks the result,<br class="desk-br"> <span class="keep-together-desktop">not the <span class="keep-together">click.</span></span></span></h1>
     <div class="hero-foot">
-      <p class="hero-line">Protocolis turns a live site into operations an AI agent can call on its first visit, with no adapter and no setup, then reads the page back to confirm what changed.</p>
-      <div class="hero-actions"><a class="hero-status" href="https://api.protocolis.co/login"><b>Get a key · 10 tasks free</b></a><a class="hero-status" href="api/"><span>API pricing</span></a><a class="hero-status" href="paper/"><span>Paper</span></a></div>
+      <p class="hero-line">Give your AI agent a website it’s never seen before. Protocolis turns the live page into operations the agent can call without a custom integration, then checks what changed after each action.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="https://api.protocolis.co/login">Try it free</a>
+        <a class="hero-link" href="#invoice-example">See it in action</a>
+        <a class="hero-link" href="#acquisition">License the engine</a>
+      </div>
     </div>
   </div>
   <div class="hero-brand">
@@ -986,7 +1023,46 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
     <p class="brand-cap motto motto-cap" aria-hidden="true">The just-in-time compiler for the web.</p>
     <p class="motto desktop-motto">Solid-state browsing</p>
   </div>
-  <a class="hero-scroll" href="#menu" aria-label="Scroll to the next section">scroll &darr;</a>
+  <a class="hero-scroll" href="#invoice-example" aria-label="Scroll to the invoice example">scroll &darr;</a>
+</section>
+
+<section class="sec invoice-example" id="invoice-example" aria-labelledby="invoice-title">
+  <div>
+    <div class="rail">Illustrative example</div>
+    <h2 id="invoice-title">Did the invoice go through?</h2>
+    <p class="sub">Your agent clicks Submit for invoice INV-1042 in a customer portal. Protocolis reads the page again to check what happened.</p>
+  </div>
+  <fieldset>
+    <legend class="rail">Choose an outcome</legend>
+    <div class="invoice-picker">
+      <input type="radio" name="invoice-outcome" id="invoice-submitted" aria-describedby="result-submitted" checked>
+      <label for="invoice-submitted">Submitted</label>
+      <input type="radio" name="invoice-outcome" id="invoice-rejected" aria-describedby="result-rejected">
+      <label for="invoice-rejected">Rejected</label>
+      <input type="radio" name="invoice-outcome" id="invoice-unconfirmed" aria-describedby="result-unconfirmed">
+      <label for="invoice-unconfirmed">Unconfirmed</label>
+      <div class="invoice-results">
+        <dl id="result-submitted">
+          <dt class="vr-k">What the page shows</dt>
+          <dd>INV-1042 changes from “Draft” to “Submitted” with receipt R-7318.</dd>
+          <dt class="vr-k">Your next step</dt>
+          <dd>Save the receipt with the invoice and mark it as submitted in your records.</dd>
+        </dl>
+        <dl id="result-rejected">
+          <dt class="vr-k">What the page shows</dt>
+          <dd>INV-1042 stays in “Draft” with the error “Purchase order number required.”</dd>
+          <dt class="vr-k">Your next step</dt>
+          <dd>Add the purchase order number and resubmit the invoice.</dd>
+        </dl>
+        <dl id="result-unconfirmed">
+          <dt class="vr-k">What the page shows</dt>
+          <dd>The portal times out. No receipt or updated status appears for INV-1042.</dd>
+          <dt class="vr-k">Your next step</dt>
+          <dd>Check the portal’s invoice history before retrying to avoid a duplicate.</dd>
+        </dl>
+      </div>
+    </div>
+  </fieldset>
 </section>
 
 <section class="sec menu-sec" id="menu">
@@ -1399,7 +1475,7 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 
 <section class="sec compact-compare" id="compare">
   <div class="rail"><b>03</b>compare</div>
-  <h2>Feature for feature, it isn't close.</h2>
+  <h2>Feature comparison.</h2>
   <p class="feature-intro">Sixteen capabilities, compared product by product.</p>
 <div class="feature-picker"><label for="feature-product">Compare Protocolis with</label><select id="feature-product"><option value="bu-agent">Browser Use · own agent</option><option value="bu-openai">Browser Use · OpenAI tools</option><option value="harness">Browser Harness</option><option value="stagehand">Stagehand</option><option value="playwright">Playwright MCP</option><option value="unbrowse">Unbrowse</option><option value="control">Browser Control</option></select></div>
 <div class="feature-table-wrap"><table class="feature-matrix" aria-describedby="feature-key feature-review" aria-label="Protocolis capability comparison">
@@ -1638,18 +1714,19 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 </section>
 
 <section class="sec" id="acquisition">
-  <div class="rail"><b>04</b>acquisition</div>
+  <div class="rail"><b>04</b>Commercial options</div>
   <div>
-    <h2>Offered for outright acquisition.</h2>
+    <h2>Licensing and acquisition</h2>
     <div class="two">
       <div class="acquisition-copy">
-      <p><span class="d-txt">Protocolis is the work of a sole inventor. It is operational, patent pending and in use by its first paying customers, two trucking dispatch offices. The engine, the credential broker, the patent filings, the measurement record and the reproduction kit are offered together, with a transition period and, if the acquirer wants one, a continuing role.</span><span class="m-txt">The work of a sole inventor: operational, patent pending, and in use by its first paying customers, two trucking dispatch offices. Engine, credential broker, patent filings, measurement record and reproduction kit are offered together, with a transition period and an optional continuing role.</span></p>
+        <p>License Protocolis for internal use, integrate it into a product you sell, or acquire the engine outright. Work directly with the inventor to test your own workflows, integrate the engine and support deployment.</p>
+        <p class="transition-note">An acquisition can include a transition period and a continuing role for the inventor.</p>
         <div class="acquisition-contact" id="contact">
           <p class="contact-name">Vahagn Boudakian, inventor.</p>
           <div class="mail">
             <span class="addr" id="addr">vahagn@protocolis.co</span>
             <span class="mail-actions"><button type="button" id="copy" aria-label="Copy email address">Copy</button>
-            <button type="button" class="request-access" id="request-access" aria-haspopup="dialog">Request access</button></span>
+            <button type="button" class="request-access" id="request-access" aria-haspopup="dialog">Discuss licensing</button></span>
           </div>
           <a class="overview-download" href="protocolis-overview.pdf" download="Protocolis-Public-Overview.pdf">Download overview <span>1 page · PDF ↓</span></a>
         </div>
@@ -1665,20 +1742,20 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 
 <dialog class="access-dialog" id="access-dialog" aria-labelledby="access-title" aria-describedby="access-intro">
   <div class="access-head">
-    <h2 id="access-title">Request access.</h2>
-    <button class="access-close" type="button" aria-label="Close request form">×</button>
+    <h2 id="access-title">Licensing and evaluation</h2>
+    <button class="access-close" type="button" aria-label="Close inquiry form">×</button>
   </div>
-  <p class="access-intro" id="access-intro">Tell me what you’d like to evaluate. Your request goes directly to Vahagn Boudakian.</p>
+  <p class="access-intro" id="access-intro">Ask about licensing, evaluating Protocolis on your workflows or acquiring the engine. Your message goes directly to Vahagn Boudakian.</p>
   <form class="access-form" id="access-form" action="https://api.web3forms.com/submit" method="post">
     <input type="hidden" name="access_key" value="012c8012-e154-44b8-a9db-9953c1ecea01">
-    <input type="hidden" name="subject" value="Protocolis — new access request">
+    <input type="hidden" name="subject" value="Protocolis — licensing, evaluation or acquisition inquiry">
     <input type="hidden" name="from_name" value="Protocolis website">
     <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-hidden="true">
     <label for="access-name">Name<input id="access-name" name="name" autocomplete="name" maxlength="120" required></label>
     <label for="access-email">Work email<input id="access-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
     <label for="access-company">Company <span>Optional</span><input id="access-company" name="company" autocomplete="organization" maxlength="160"></label>
-    <label for="access-message">Message<textarea id="access-message" name="message" rows="4" maxlength="5000" placeholder="What would you like to try or discuss?" required></textarea></label>
-    <button class="access-submit" type="submit">Send request</button>
+    <label for="access-message">Message<textarea id="access-message" name="message" rows="4" maxlength="5000" placeholder="What workflow would you like to test, or what licensing terms would you like to discuss?" required></textarea></label>
+    <button class="access-submit" type="submit">Send inquiry</button>
     <p class="access-status" id="access-status" role="status" aria-live="polite"></p>
   </form>
 </dialog>
@@ -1952,11 +2029,11 @@ window.addEventListener('load',mark);apply();sizeDemo()})();
       var response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:controller.signal});
       var result=await response.json();
       if(!response.ok||result.success!==true)throw new Error('submission_failed');
-      form.reset();status.dataset.state='success';status.textContent='Request sent. Thank you — I’ll reply to the email address you provided.';
+      form.reset();status.dataset.state='success';status.textContent='Inquiry sent. Thank you — I’ll reply to the email address you provided.';
     }catch(error){
       status.dataset.state='error';status.textContent='We couldn’t confirm delivery. Your message is still here. Please try again, or email vahagn@protocolis.co.';
     }finally{
-      clearTimeout(timer);pending=false;submit.disabled=false;submit.textContent='Send request';form.removeAttribute('aria-busy');
+      clearTimeout(timer);pending=false;submit.disabled=false;submit.textContent='Send inquiry';form.removeAttribute('aria-busy');
     }
   });
 })();
@@ -2110,7 +2187,7 @@ var g=document.getElementById('bench-grid');if(g){g.addEventListener('click',fun
 })();
 </script>
 <script>/*STICKY-TOP*/(function(){var t=document.querySelector('.top');if(!t)return;var last=scrollY;function upd(){var y=scrollY,hh=t.offsetHeight;t.classList.toggle('top-bg',y>4);if(y<=hh)t.classList.remove('top-hide');else if(y>last+4)t.classList.add('top-hide');else if(y<last-4)t.classList.remove('top-hide');last=y;}addEventListener('scroll',upd,{passive:true});upd();})();</script>
-<script>/*STEPPER*/(function(){var S=[['modes','Modes'],['verify','Verified'],['range','Any model'],['demo','Head to head'],['benchmarks','Benchmarks'],['how','Engine'],['compare','Compare'],['acquisition','Acquisition']];
+<script>/*STEPPER*/(function(){var S=[['invoice-example','Invoice example'],['verify','Verified'],['range','Any model'],['demo','Head to head'],['benchmarks','Benchmarks'],['modes','Modes'],['how','Engine'],['compare','Compare'],['acquisition','Licensing and acquisition']];
 var nav=document.createElement('nav');nav.className='stepper';nav.setAttribute('aria-label','Sections');var items=[];
 S.forEach(function(s){var sec=document.getElementById(s[0]);if(!sec)return;var a=document.createElement('a');a.href='#'+s[0];a.setAttribute('aria-label',s[1]);a.innerHTML='<span>'+s[1]+'</span><i></i>';nav.appendChild(a);items.push([sec,a]);});
 document.body.appendChild(nav);
