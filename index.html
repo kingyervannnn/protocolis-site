@@ -62,7 +62,6 @@ p{margin:0}
 .motto{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:1.25rem;text-align:center;text-wrap:balance;max-width:72%;margin-inline:auto}
 .motto.typing{text-wrap:initial;white-space:pre-line}.motto .cur{display:inline-block;width:0;height:.95em;position:relative;vertical-align:-.12em;animation:cur-blink .9s steps(2,start) infinite}.motto .cur::after{content:'';position:absolute;left:.1em;top:0;width:.5em;height:100%;background:var(--accent)}@keyframes cur-blink{to{visibility:hidden}}
 .hero h1{font-family:var(--font-display);font-size:clamp(2.266rem,5.15vw,4.738rem);line-height:1.08;letter-spacing:.01em}
-.hero h1 .keep-together{white-space:nowrap}
 .architecture-heading{font-family:var(--font-display);font-weight:500;letter-spacing:normal;font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.4;margin-top:1.25rem;text-wrap:balance}
 .architecture-heading + .lede{margin-top:1rem}
 .lede{font-size:clamp(.97rem,1.2vw,1.15rem);color:var(--fg-2);margin-top:3rem;max-width:44rem}
@@ -502,7 +501,6 @@ footer{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 
   /* Align the motto with the badge text, allowing for badge padding and line height. */
   .hero-brand{align-self:end;padding-bottom:calc(.352rem + 1px)}
   .hero h1{font-size:clamp(2.266rem,4.326vw,4.002rem)}
-  .hero h1 .keep-together-desktop{white-space:nowrap}
   .sec h2{font-size:clamp(1.596rem,3.024vw,2.772rem)}
   .cx-h{font-size:clamp(1.092rem,1.848vw,1.512rem)}
 }
@@ -736,9 +734,9 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
 #modes{border-bottom:0;padding-bottom:1.25rem}#range{padding-top:1.75rem}#range .rail{display:none}
 /* "The trade the others make" already says what the graphs show: keep the graphs, key and note; the heading stays for screen readers only. */
 #range h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#range .range-lede{display:none}#range .range-grid{margin-top:0}
-/* Quiet full-width bands alternate down the page: the demonstration with its headline figures, how it works, and the acquisition offer. */
-#demo,#measured,#how,#acquisition{position:relative;isolation:isolate}
-#demo::before,#measured::before,#how::before,#acquisition::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px)));right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));background:var(--bg-2)}
+/* Full-width bands alternate with the page background. */
+#invoice-example,#demo,#measured,#how,#acquisition{position:relative;isolation:isolate}
+#invoice-example::before,#demo::before,#measured::before,#how::before,#acquisition::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px)));right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));background:var(--bg-2)}
 /* Persistent comparison explanations, shared across mouse, touch and keyboard. */
 #compare .feature-tip-trigger{appearance:none;background:transparent;border:0;border-radius:2px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:inherit;line-height:inherit;margin:0;padding:0;cursor:help}
 #compare .feature-label-wrap{display:flex;align-items:baseline}
@@ -825,7 +823,6 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
 }
 @media (max-width:359px){
   body .top .brand{font-size:.8rem}
-  body .hero.hero-screen h1.order-claim{font-size:30px!important}
 }
 /*MOBILE-REVEAL*/@media (max-width:760px){.mrv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.mrv.mrv-in{opacity:1;transform:none}}
 </style>
@@ -835,13 +832,6 @@ body .top{position:sticky;top:0;z-index:40;transition:transform .28s ease,backgr
 body .top.top-bg{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 0 0 100vmax color-mix(in srgb,var(--bg) 94%,transparent);clip-path:inset(0 -100vmax)}
 body .top.top-hide{transform:translateY(-100%)}
 body .top.top-hide:focus-within{transform:none}
-</style>
-<style>
-/*MOBILE-H1: the compiler line is the headline; the kicker stays under it.*/
-@media (max-width:760px){
-  body .hero.hero-screen h1.order-claim{display:block}
-  body .hero.hero-screen h1.order-claim .h1-br{display:none}
-}
 </style>
 <style>
 /*MOBILE-EMBLEM-NUDGE (owner 22 Nov): on phones the emblem and motto stay centred, centred again (owner 22 Nov, to fill the right side)*/
@@ -874,12 +864,10 @@ body .top.top-hide:focus-within{transform:none}
   body .hero.hero-screen .motto{margin-top:10px!important;max-width:190px!important;margin-left:auto!important;margin-right:auto!important}
   body .hero .hero-line .hero-first{display:none}
   body .hero .hero-line{font-size:16px!important;text-wrap:balance}
-  body .hero.hero-screen h1.order-claim{font-size:calc((100vw - 44px) * .092)!important}
   body .hero.hero-screen .emblem{width:min(60vw,29svh)!important}
   body .hero .hero-status{gap:6px!important;font-size:10px!important;letter-spacing:.1em!important}
   body .hero .hero-status>b,body .hero .hero-status>span{padding:5px 8px!important}
 }
-@media (max-width:359px){body .hero.hero-screen h1.order-claim{font-size:calc((100vw - 44px) * .107)!important}}
 </style>
 <style>
 /* Phones type the English caption beneath the emblem. */
@@ -930,45 +918,46 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 </style>
 <style>
 /* Native radios keep every invoice outcome available without scripting. */
+.invoice-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);padding-block:clamp(2.75rem,5vw,4.5rem);border-top:1px solid var(--rule)}
+.invoice-example .sub{max-width:34rem}
+.invoice-example fieldset{min-width:0;margin:0;padding:0;border:0}
+.invoice-example legend{padding:0}
 .invoice-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .invoice-picker input{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .invoice-picker label{display:grid;place-items:center;min-height:44px;padding:.5rem 0;cursor:pointer;color:var(--fg-2);border-bottom:2px solid var(--rule);font:500 clamp(.75rem,1.2vw,.92rem) var(--font-mono)}
 .invoice-picker label:hover{color:var(--fg)}
 .invoice-picker input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
 .invoice-picker input:checked+label{background:var(--accent-wash);color:var(--accent);border-color:currentColor}
-.invoice-results{grid-column:1/-1;display:grid;margin-top:1.25rem}
+.invoice-results{grid-column:1/-1;display:grid;margin-top:1.5rem}
 .invoice-results dl{grid-area:1/1;margin:0;visibility:hidden}
 .invoice-results dd{margin:.25rem 0 1rem}
 .invoice-results dd:last-child{margin-bottom:0}
 #invoice-submitted:checked~.invoice-results #result-submitted,
 #invoice-rejected:checked~.invoice-results #result-rejected,
 #invoice-unconfirmed:checked~.invoice-results #result-unconfirmed{visibility:visible}
-.story-invoice fieldset{min-width:0;margin:1.15rem 0 0;padding:0;border:0}
-.story-invoice legend{padding:0}
-.story-invoice .sub{max-width:34rem}
 @media (max-width:860px){
-  .story-invoice .sub,.invoice-results dd{font-size:15px;line-height:1.55}
+  .invoice-example{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .invoice-example .sub,.invoice-results dd{font-size:15px;line-height:1.55}
 }
 @media (max-width:359px){.invoice-picker label{font-size:.7rem}}
 </style>
-<style>/*STORY-MOD: invoice, menu and verify share one band; the two clips sit on the right at full width.*/
-.hero-claim{min-width:0}
-.hero-kicker{margin:.8rem 0 0;max-width:24em;color:var(--fg-2);font-family:var(--font-display);font-size:clamp(1.12rem,2vw,1.5rem);font-weight:500;line-height:1.28;letter-spacing:.01em;text-wrap:pretty}
-@media (max-width:760px){.hero-kicker{margin-top:.65rem;font-size:1.05rem;max-width:18em}}
-.story-mod{padding-block:clamp(2.5rem,5vw,4.25rem);border-top:1px solid var(--rule)}
-.story-copy{min-width:0;display:grid;gap:0}
-.story-block h2{margin:0}
-.story-copy .story-block + .story-block{border-top:1px solid var(--rule);padding-top:clamp(1.5rem,3vw,2.2rem);margin-top:clamp(1.5rem,3vw,2.2rem)}
-.story-mod .sub,.story-mod .menu-lede,.story-mod .vr-lede{margin-top:.7rem}
-.story-mod .rail{margin-bottom:.65rem}
-.menu-lede{color:var(--fg-2);font-size:1.12rem;line-height:1.65}
-@media (max-width:760px){.menu-lede{font-size:1rem}}
+<style>
+/* Size both parts of the headline to the column so “Works on first contact.” fits. */
+.hero-claim{container-type:inline-size;min-width:0}
+.hero.hero-screen .hero-claim h1,.hero-claim .hero-kicker{
+  font:500 clamp(1.25rem,7.35cqi,3.8rem)/1.08 var(--font-display);letter-spacing:.01em}
+.hero-kicker{margin-top:.28em;color:var(--fg-2)}
+</style>
+<style>/*MENU-SEC: at full width the two clips share the blank column beside the menu copy; phones keep a compact dialog. */
+.menu-sec{padding-block:clamp(2.75rem,5vw,4.5rem);border-bottom:0}
+#verify{margin-top:0;padding-block:clamp(2.75rem,5vw,4.5rem)}
+.menu-sec .menu-wrap{max-width:54rem;min-width:0}
+.menu-lede{color:var(--fg-2);font-size:1.12rem;line-height:1.65;margin-top:1.1rem}
+/* the cards used to sit above "verified" with no rule under them; below the benchmarks they need their own */
 #modes{border-bottom:1px solid var(--rule)!important;padding-bottom:clamp(3rem,6vw,5rem)!important}
-.story-mod #verify{margin-top:0}
-.story-mod #verify::before{content:none;display:none}
-.story-mod .vr-grid{margin-top:1.1rem}
-#menu .watch-ctl{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;margin:.55rem 0 0;padding:0;border:0;background:none;color:var(--accent);font:500 .74rem/1.25 var(--font-mono);letter-spacing:.01em;text-transform:none;white-space:nowrap;cursor:pointer}
-#menu .watch-ctl:hover{text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:760px){.menu-lede{font-size:1rem}}
+.menu-sec .watch-ctl{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;margin:.55rem 0 0;padding:0;border:0;background:none;color:var(--accent);font:500 .74rem/1.25 var(--font-mono);letter-spacing:.01em;text-transform:none;white-space:nowrap;cursor:pointer}
+.menu-sec .watch-ctl:hover{text-decoration:underline;text-underline-offset:.18em}
 .watch-mark{display:inline-block;font-size:.8em;line-height:1;vertical-align:.04em}
 #verify .vr-watch{position:relative}
 #verify .vr-watch .watch-ctl{display:block;width:max-content;max-width:100%;margin:0 0 .5rem;padding:0;border:0;background:none;color:var(--dim);font:.66rem/1.32 var(--font-mono);letter-spacing:.04em;text-transform:none;text-align:left;white-space:nowrap;cursor:pointer}
@@ -995,11 +984,10 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 .watch-stage .watch-status{margin:.55rem 0 0;color:var(--fg-2);font-size:.85rem;line-height:1.4}
 .watch-status[hidden]{display:none}
 @media (min-width:861px){
-  .story-mod{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(16rem,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
-  #menu h2,#verify h2{font-size:clamp(1.45rem,2.5vw,2.2rem)}
-  #menu .watch-ctl{display:none}
-  .watch-stage{display:block;position:sticky;top:1.35rem}
-  .story-mod .vr-grid{grid-template-columns:1fr;max-width:36rem;gap:1rem}
+  .menu-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+  .menu-sec .menu-wrap{max-width:none}
+  .menu-sec .watch-ctl{display:none}
+  .watch-stage{display:block}
   #verify .vr-watch .watch-ctl::after{content:none;display:none}
   #verify .vr-watch:has(.watch-ctl:focus-visible){outline:none}
   #verify .vr-watch .watch-ctl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -1058,8 +1046,8 @@ html:has(#watch-dialog[open]){overflow:hidden}
 <section class="hero hero-screen">
   <div class="hero-main">
     <div class="hero-claim">
-      <h1 class="order-claim"><span class="h1-a">A just-in-time <span class="keep-together-desktop">compiler <span class="keep-together">for the web.</span></span></span></h1>
-      <p class="hero-kicker">Works on first contact. Checks the result, not the click.</p>
+      <h1>A just-in-time<br> compiler for the web.</h1>
+      <p class="hero-kicker">Works on first contact.<br> Checks the result,<br> not the click.</p>
     </div>
     <div class="hero-foot">
       <p class="hero-line">Give your AI agent a website it’s never seen before. Protocolis turns the live page into operations the agent can call without a custom integration, then checks what changed after each action.</p>
@@ -1080,75 +1068,51 @@ html:has(#watch-dialog[open]){overflow:hidden}
   <a class="hero-scroll" href="#invoice-example" aria-label="Scroll to the invoice example">scroll &darr;</a>
 </section>
 
-<section class="sec story-mod" id="invoice-example" aria-labelledby="invoice-title">
-  <div class="story-copy">
-    <div class="story-block story-invoice">
-      <div class="rail">Illustrative example</div>
-      <h2 id="invoice-title">Did the invoice go through?</h2>
-      <p class="sub">Your agent clicks Submit for invoice INV-1042 in a customer portal. Protocolis reads the page again to check what happened.</p>
-      <fieldset>
-        <legend class="rail">Choose an outcome</legend>
-        <div class="invoice-picker">
-          <input type="radio" name="invoice-outcome" id="invoice-submitted" aria-describedby="result-submitted" checked>
-          <label for="invoice-submitted">Submitted</label>
-          <input type="radio" name="invoice-outcome" id="invoice-rejected" aria-describedby="result-rejected">
-          <label for="invoice-rejected">Rejected</label>
-          <input type="radio" name="invoice-outcome" id="invoice-unconfirmed" aria-describedby="result-unconfirmed">
-          <label for="invoice-unconfirmed">Unconfirmed</label>
-          <div class="invoice-results">
-            <dl id="result-submitted">
-              <dt class="vr-k">What the page shows</dt>
-              <dd>INV-1042 changes from “Draft” to “Submitted” with receipt R-7318.</dd>
-              <dt class="vr-k">Your next step</dt>
-              <dd>Save the receipt with the invoice and mark it as submitted in your records.</dd>
-            </dl>
-            <dl id="result-rejected">
-              <dt class="vr-k">What the page shows</dt>
-              <dd>INV-1042 stays in “Draft” with the error “Purchase order number required.”</dd>
-              <dt class="vr-k">Your next step</dt>
-              <dd>Add the purchase order number and resubmit the invoice.</dd>
-            </dl>
-            <dl id="result-unconfirmed">
-              <dt class="vr-k">What the page shows</dt>
-              <dd>The portal times out. No receipt or updated status appears for INV-1042.</dd>
-              <dt class="vr-k">Your next step</dt>
-              <dd>Check the portal’s invoice history before retrying to avoid a duplicate.</dd>
-            </dl>
-          </div>
-        </div>
-      </fieldset>
-    </div>
-    <div class="story-block" id="menu">
-      <div class="rail">what it is</div>
-      <h2>A menu, not a kitchen.</h2>
-      <p class="menu-lede">Protocolis gives your agent a menu of actions and a receipt showing what changed.</p>
-      <button type="button" class="watch-ctl" data-watch="restaurant" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch how it works · 47s</button>
-    </div>
-    <div class="story-block vr-sec" id="verify">
-      <div class="rail">verified</div>
-      <h2>Every reply says what changed.</h2>
-      <p class="vr-lede"><span class="d-txt">Screenshot agents report what they did. Protocolis reports what happened: after every action it reads the page back and says what changed, or why nothing did. Built for work where a false &ldquo;done&rdquo; costs money: finance, commerce, government.</span><span class="m-txt">Other agents report what they did. Protocolis reads the page back after every action and reports what actually happened. Built for work where a false &ldquo;done&rdquo; costs money.</span></p>
-      <div class="vr-grid">
-        <article class="vr-card vr-watch">
-          <div class="vr-k">Chess.com &middot; an illegal pawn move</div>
-          <p class="vr-what">The site refused the pawn move. The board did not change.</p>
-          <button type="button" class="watch-ctl" data-watch="chess" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch the test · 24s</button>
-          <dl class="vr-rows">
-            <div class="vr-row them"><dt>Browser Use, Playwright MCP, Browser Harness</dt><dd>no error</dd></div>
-            <div class="vr-row us"><dt>Protocolis</dt><dd><code>moved: false</code></dd></div>
-          </dl>
-        </article>
-        <article class="vr-card">
-          <div class="vr-k">80 runs &middot; same tasks, same speed</div>
-          <p class="vr-what">How often each tool said &ldquo;done&rdquo; with a wrong answer.</p>
-          <div class="vr-cap">Out of 80 runs</div>
-          <dl class="vr-rows">
-            <div class="vr-row them"><dt>Browser Use&rsquo;s fastest paid product</dt><dd class="vr-big">11</dd></div>
-            <div class="vr-row us"><dt>Protocolis</dt><dd class="vr-big">0</dd></div>
-          </dl>
-        </article>
+<section class="sec invoice-example" id="invoice-example" aria-labelledby="invoice-title">
+  <div>
+    <div class="rail">Illustrative example</div>
+    <h2 id="invoice-title">Did the invoice go through?</h2>
+    <p class="sub">Your agent clicks Submit for invoice INV-1042 in a customer portal. Protocolis reads the page again to check what happened.</p>
+  </div>
+  <fieldset>
+    <legend class="rail">Choose an outcome</legend>
+    <div class="invoice-picker">
+      <input type="radio" name="invoice-outcome" id="invoice-submitted" aria-describedby="result-submitted" checked>
+      <label for="invoice-submitted">Submitted</label>
+      <input type="radio" name="invoice-outcome" id="invoice-rejected" aria-describedby="result-rejected">
+      <label for="invoice-rejected">Rejected</label>
+      <input type="radio" name="invoice-outcome" id="invoice-unconfirmed" aria-describedby="result-unconfirmed">
+      <label for="invoice-unconfirmed">Unconfirmed</label>
+      <div class="invoice-results">
+        <dl id="result-submitted">
+          <dt class="vr-k">What the page shows</dt>
+          <dd>INV-1042 changes from “Draft” to “Submitted” with receipt R-7318.</dd>
+          <dt class="vr-k">Your next step</dt>
+          <dd>Save the receipt with the invoice and mark it as submitted in your records.</dd>
+        </dl>
+        <dl id="result-rejected">
+          <dt class="vr-k">What the page shows</dt>
+          <dd>INV-1042 stays in “Draft” with the error “Purchase order number required.”</dd>
+          <dt class="vr-k">Your next step</dt>
+          <dd>Add the purchase order number and resubmit the invoice.</dd>
+        </dl>
+        <dl id="result-unconfirmed">
+          <dt class="vr-k">What the page shows</dt>
+          <dd>The portal times out. No receipt or updated status appears for INV-1042.</dd>
+          <dt class="vr-k">Your next step</dt>
+          <dd>Check the portal’s invoice history before retrying to avoid a duplicate.</dd>
+        </dl>
       </div>
     </div>
+  </fieldset>
+</section>
+
+<section class="sec menu-sec" id="menu">
+  <div class="menu-wrap">
+    <div class="rail">what it is</div>
+    <h2>A menu, not a kitchen.</h2>
+    <p class="menu-lede">Protocolis gives your agent a menu of actions and a receipt showing what changed.</p>
+    <button type="button" class="watch-ctl" data-watch="restaurant" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch how it works · 47s</button>
   </div>
   <div class="watch-stage" id="watch-stage">
     <div class="watch-tabs" role="tablist" aria-label="Demonstration clips">
@@ -1165,6 +1129,36 @@ html:has(#watch-dialog[open]){overflow:hidden}
     <p class="watch-status" id="watch-inline-status" role="status" hidden></p>
   </div>
 </section>
+
+<section class="sec vr-sec" id="verify"><div class="vr-wrap">
+<div class="vr-head">
+<div class="rail">verified</div>
+<h2>Every reply says what changed.</h2>
+<p class="vr-lede"><span class="d-txt">Screenshot agents report what they did. Protocolis reports what happened: after every action it reads the page back and says what changed, or why nothing did. Built for work where a false &ldquo;done&rdquo; costs money: finance, commerce, government.</span><span class="m-txt">Other agents report what they did. Protocolis reads the page back after every action and reports what actually happened. Built for work where a false &ldquo;done&rdquo; costs money.</span></p>
+</div>
+<div class="vr-right">
+<div class="vr-grid">
+<article class="vr-card vr-watch">
+<div class="vr-k">Chess.com &middot; an illegal pawn move</div>
+<p class="vr-what">The site refused the pawn move. The board did not change.</p>
+<button type="button" class="watch-ctl" data-watch="chess" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch the test · 24s</button>
+<dl class="vr-rows">
+<div class="vr-row them"><dt>Browser Use, Playwright MCP, Browser Harness</dt><dd>no error</dd></div>
+<div class="vr-row us"><dt>Protocolis</dt><dd><code>moved: false</code></dd></div>
+</dl>
+</article>
+<article class="vr-card">
+<div class="vr-k">80 runs &middot; same tasks, same speed</div>
+<p class="vr-what">How often each tool said &ldquo;done&rdquo; with a wrong answer.</p>
+<div class="vr-cap">Out of 80 runs</div>
+<dl class="vr-rows">
+<div class="vr-row them"><dt>Browser Use&rsquo;s fastest paid product</dt><dd class="vr-big">11</dd></div>
+<div class="vr-row us"><dt>Protocolis</dt><dd class="vr-big">0</dd></div>
+</dl>
+</article>
+</div>
+</div>
+</div></section>
 
 <section class="sec bk-sec" id="broker"><div class="bk-wrap">
 <div class="bk-head">
@@ -1873,33 +1867,6 @@ html:has(#watch-dialog[open]){overflow:hidden}
   size();if(document.fonts)document.fonts.ready.then(size);
 })();
 
-/* Keep the desktop just-in-time phrase near the top with a bounded size adjustment. */
-(function(){
-  var heading=document.querySelector('.hero h1');
-  var phrase=heading&&heading.querySelector('.keep-together-desktop');
-  if(!phrase)return;
-  var queued=false;
-  function fit(){
-    queued=false;
-    heading.style.removeProperty('font-size');
-    if(!matchMedia('(min-width:761px)').matches)return;
-    var base=parseFloat(getComputedStyle(heading).fontSize);
-    var first=document.createRange();
-    first.setStart(heading.firstChild,0);first.setEnd(heading.firstChild,1);
-    function onThirdLine(){
-      var lineHeight=parseFloat(getComputedStyle(heading).lineHeight);
-      return phrase.getBoundingClientRect().top-first.getBoundingClientRect().top>lineHeight*1.5;
-    }
-    for(var step=1;step<=6&&onThirdLine();step++){
-      heading.style.fontSize=(base*(1-step/100)).toFixed(3)+'px';
-    }
-  }
-  function schedule(){if(!queued){queued=true;requestAnimationFrame(fit)}}
-  addEventListener('resize',schedule,{passive:true});
-  if(document.fonts)document.fonts.ready.then(schedule);
-  schedule();
-})();
-
 /* The grid blurs out to the plain background over the first screen of scrolling. */
 (function(){
   var de=document.documentElement,q=false;
@@ -2467,7 +2434,7 @@ addEventListener('resize',size);size();requestAnimationFrame(f)})();</script>
   function go(){
     document.querySelectorAll('section.sec').forEach(function(s){if(SKIP_SECTIONS[s.id])return;
       blocks(s).forEach(function(e){
-        if(e.hidden||!e.offsetHeight||e.closest('details,[hidden]'))return;
+        if(e.id==='watch-stage'||e.hidden||!e.offsetHeight||e.closest('details,[hidden]'))return;
         if(e.matches(DATA)||e.querySelector(DATA))return;
         if(e.tagName==='SCRIPT'||e.tagName==='STYLE')return;
         e.classList.add('mrv-d');els.push(e);});});
