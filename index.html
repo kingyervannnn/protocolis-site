@@ -734,9 +734,10 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
 #modes{border-bottom:0;padding-bottom:1.25rem}#range{padding-top:1.75rem}#range .rail{display:none}
 /* "The trade the others make" already says what the graphs show: keep the graphs, key and note; the heading stays for screen readers only. */
 #range h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#range .range-lede{display:none}#range .range-grid{margin-top:0}
-/* Full-width bands alternate with the page background. */
-#broker,#demo,#measured,#how,#acquisition{position:relative;isolation:isolate}
-#broker::before,#demo::before,#measured::before,#how::before,#acquisition::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px)));right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));background:var(--bg-2)}
+/* The demo and its results share the base background between the chart and tables. */
+#range,#benchmarks{--bg:var(--bg-2)}
+#menu,#range,#benchmarks,#how,#acquisition{position:relative;isolation:isolate}
+#menu::before,#range::before,#benchmarks::before,#how::before,#acquisition::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px)));right:calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));background:var(--bg-2)}
 /* Persistent comparison explanations, shared across mouse, touch and keyboard. */
 #compare .feature-tip-trigger{appearance:none;background:transparent;border:0;border-radius:2px;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none;text-align:inherit;line-height:inherit;margin:0;padding:0;cursor:help}
 #compare .feature-label-wrap{display:flex;align-items:baseline}
@@ -975,7 +976,6 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
     #verify .vr-row+.vr-row{margin-top:.45rem}
   }
 }
-#broker .bk-ex{background:var(--bg)}
 @media(min-width:861px){
   .menu-sec,#verify{grid-template-columns:var(--columns)}
   .watch-stage{align-self:center}
