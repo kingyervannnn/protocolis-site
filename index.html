@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Protocolis: solid-state browsing for AI agents</title>
-<meta name="description" content="A just-in-time compiler for the web. Works on first contact. Checks the result, not the click. 3.4× faster per completed task than Browser Use with the same model. Try the Protocolis API or license the engine for your product.">
+<meta name="description" content="A just-in-time compiler for the web. Works on first contact. Checks the result, not the click. 3.4× faster per completed task than Browser Use with the same model. Evaluate the engine, use the hosted API or discuss acquisition.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Protocolis">
 <meta property="og:url" content="https://protocolis.co/">
 <meta property="og:title" content="A just-in-time compiler for the web. Works on first contact. Checks the result, not the click.">
-<meta property="og:description" content="3.4× faster per completed task than Browser Use with the same model. Give your AI agent verified web operations through the Protocolis API or license the engine for your product.">
+<meta property="og:description" content="3.4× faster per completed task than Browser Use with the same model. Evaluate Protocolis for your product, run public web tasks through the API or discuss acquisition.">
 <meta property="og:image" content="https://protocolis.co/media/og-card-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Same task on Cambridge Dictionary: Protocolis on a small model, 28.6 s and correct; Browser Use on GPT-6.1 Sol, 97.2 s and failed.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A just-in-time compiler for the web. Works on first contact. Checks the result, not the click.">
-<meta name="twitter:description" content="3.4× faster per completed task than Browser Use with the same model. Give your AI agent verified web operations through the Protocolis API or license the engine for your product.">
+<meta name="twitter:description" content="3.4× faster per completed task than Browser Use with the same model. Evaluate Protocolis for your product, run public web tasks through the API or discuss acquisition.">
 <meta name="twitter:image" content="https://protocolis.co/media/og-card-v2.jpg">
 <link rel="icon" type="image/svg+xml" href="glyph.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -805,7 +805,6 @@ body .sec.arch-sec h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.
   body .top{flex-wrap:nowrap;gap:10px;padding-block:14px}
   body .top .brand{font-size:.95rem}
   body .top nav{display:flex!important;flex-wrap:nowrap;gap:6px;margin-left:auto}
-  body .top nav a[href^="#"]{display:none}
   body .top nav .nav-cta{padding:7px 10px;font-size:10.5px;letter-spacing:.12em;white-space:nowrap}
   body .top nav a:not(.nav-cta){padding:6px 3px;white-space:nowrap}
   body .top nav .nc-long{display:none}
@@ -840,7 +839,6 @@ body .top.top-hide:focus-within{transform:none}
 }
 /*STEPPER (owner 22 Nov): desktop section stepper in the right margin, visible from the first screen; the header keeps only Paper and Platform*/
 @media (min-width:761px){
-  body .top nav a[href^="#"]{display:none}
   .stepper{position:fixed;right:calc(max(var(--gut),env(safe-area-inset-right,0px)) / 2);top:50%;transform:translate(50%,-50%);z-index:30;
     display:flex;flex-direction:column;align-items:flex-end;gap:6px;opacity:0;pointer-events:none;transition:opacity .35s ease}
   .stepper.on{opacity:1;pointer-events:auto}
@@ -907,13 +905,67 @@ body::after{display:none!important}
 <style>/*HERO-LINE-ONE (owner 25 Nov): one paragraph under the headline, smaller type*/
 body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 @media (max-width:760px){body .hero .hero-line{font-size:15px!important}}
-.hero-actions .hero-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.hero-link{padding-block:.75rem;font:500 .74rem/1.4 var(--font-mono);letter-spacing:.075em;text-transform:uppercase;text-underline-offset:.35em;text-decoration-color:var(--dim);white-space:nowrap}
-.hero-link:hover,.hero-link:focus-visible{color:var(--accent);text-decoration-color:currentColor}
-@media (max-width:760px){
-  .hero-actions{gap:.25rem clamp(.65rem,3vw,1.25rem)}
-  .hero-actions a{font-size:clamp(.75rem,3.3vw,.9rem);font-family:var(--font-body);font-weight:600;letter-spacing:0;text-transform:none}
-  .hero-actions .hero-cta{padding:.75rem .85rem}
+.commercial-hero{
+  grid-template-columns:minmax(0,1.93fr) minmax(0,1fr);align-items:center;
+  gap:0 4vw;padding-block:clamp(1.5rem,4svh,3.75rem) 0}
+.commercial-hero .hero-main{gap:clamp(1.1rem,2.6svh,2rem)}
+.commercial-hero .hero-brand{order:0;align-self:center;padding:0;max-width:min(27vw,42svh)}
+.commercial-hero .emblem{width:100%}
+.offer-choices,.offer-detail{grid-column:1/-1}
+.offer-choices{display:flex;gap:clamp(1.5rem,3.6vw,4rem);margin-top:clamp(1.3rem,3.4svh,3rem)}
+.offer-choices input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.offer-choices label{padding:.7rem 0 .9rem;border-bottom:3px solid transparent;cursor:pointer;
+  font:500 clamp(.95rem,1.25vw,1.15rem)/1.3 var(--font-body);color:var(--fg-2)}
+.offer-choices label:hover{color:var(--fg)}
+.offer-choices input:checked+label{border-color:currentColor;color:var(--accent)}
+.offer-choices input:focus-visible+label,.offer-links .hero-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.offer-detail{display:none;padding-block:clamp(1.35rem,3.5svh,2.8rem);border-top:1px solid var(--rule);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--bg-2) 78%,transparent),transparent);
+  margin-inline:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px))) calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));
+  padding-inline:max(var(--gut),env(safe-area-inset-left,0px)) max(var(--gut),env(safe-area-inset-right,0px))}
+.offer-choices:has(#license:checked)~#evaluate,
+.offer-choices:has(#host:checked)~#api,
+.offer-choices:has(#buy:checked)~#acquire{display:block}
+.offer-detail .rail{margin-bottom:.6rem;color:var(--accent)}
+.offer-detail h2{font:500 clamp(1.35rem,2.35vw,2.35rem)/1.16 var(--font-display)}
+.offer-detail p{font-size:clamp(.95rem,1.1vw,1.08rem);line-height:1.5;max-width:76ch;margin-top:.65rem;color:var(--fg-2)}
+.offer-links{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem 1.6rem;margin-top:1.2rem;font-size:.94rem}
+.offer-links a{text-underline-offset:.25rem}
+.offer-links .hero-cta{font:600 .95rem/1.3 var(--font-body);text-transform:none;letter-spacing:normal}
+.offer-links a:not(.hero-cta):hover{color:var(--accent)}
+@media(max-width:760px){
+  .commercial-hero{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:start;gap:0 2vw}
+  .commercial-hero .hero-main{display:contents}
+  .commercial-hero .hero-brand{grid-area:1/2;align-self:start}
+  .commercial-hero .hero-line{grid-column:1/-1;margin-top:1.2rem;text-wrap:pretty!important}
+  .offer-choices{margin-top:.85rem;gap:.6rem;justify-content:space-between}
+  .offer-choices label{font-size:clamp(.72rem,3.45vw,.98rem)}
+  .offer-links{font-size:.875rem}
+}
+@media(max-width:575px){
+  body .top nav a[href="#menu"]{display:none}
+  body .top nav a[href="#benchmarks"]{font-size:clamp(.63rem,2.85vw,.8rem)}
+}
+@media(max-width:359px){
+  body .top nav .nav-cta{padding:7px 6px;letter-spacing:.04em}
+  body .top{gap:4px}
+}
+@media(max-height:800px){
+  .commercial-hero{padding-top:1.1rem}
+  .commercial-hero .hero-main{gap:1rem}
+  .offer-choices{margin-top:.8rem}
+  .offer-choices label{padding-block:.6rem;min-height:44px}
+  .offer-detail{padding-block:1.1rem}
+  .offer-links{margin-top:.9rem}
+}
+@media(max-width:760px) and (max-height:800px){
+  .commercial-hero .hero-line{margin-top:.85rem}
+  .offer-choices{margin-top:.5rem}
+  .offer-detail h2{font-size:1.25rem}
+}
+@supports not selector(:has(*)){
+  .offer-choices{display:none}
+  .offer-detail{display:block}
 }
 </style>
 <style>
@@ -945,8 +997,11 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 <style>
 /* Size both parts of the headline to the column so “Works on first contact.” fits. */
 .hero-claim{container-type:inline-size;min-width:0}
-.hero.hero-screen .hero-claim h1,.hero-claim .hero-kicker{
-  font:500 clamp(1.25rem,7.35cqi,3.8rem)/1.08 var(--font-display);letter-spacing:.01em}
+.commercial-hero .hero-claim h1,.hero-claim .hero-kicker{
+  font:500 min(7.35cqi,6.25svh,3.8rem)/1.08 var(--font-display);letter-spacing:.01em}
+@media(max-width:999px),(max-height:580px){
+  .commercial-hero .hero-claim h1,.hero-claim .hero-kicker{font-size:min(7.35cqi,3.25rem)}
+}
 .hero-kicker{margin-top:.28em}
 </style>
 <style>
@@ -1064,32 +1119,20 @@ html:has(#watch-dialog[open]){overflow:hidden}
 <div class="grid-top" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="/" aria-label="Protocolis home">PROTOCOLIS</a>
-  <nav aria-label="Sections" style="flex-wrap:wrap;justify-content:flex-end">
-    <a href="#broker">broker</a>
-    <a href="#demo">demonstration</a>
-    <a href="#benchmarks">benchmarks</a>
-    <a href="#how">engine</a>
-    <a href="#compare">comparisons</a>
-    <a href="paper/"><span class="nc-long">arXiv </span>paper</a>
-    <a href="api/">API pricing</a>
+  <nav aria-label="Sections">
+    <a href="#menu">How it works</a>
+    <a href="#benchmarks">Benchmarks</a>
     <a class="nav-cta" href="https://api.protocolis.co/login">Sign in</a>
   </nav>
 </header>
 
-<section class="hero hero-screen">
+<section class="hero commercial-hero">
   <div class="hero-main">
     <div class="hero-claim">
       <h1>A just-in-time<br> compiler for the web.</h1>
       <p class="hero-kicker">Works on first contact.<br> Checks the result,<br> not the click.</p>
     </div>
-    <div class="hero-foot">
-      <p class="hero-line">Give your AI agent a website it’s never seen before. Protocolis turns the live page into operations the agent can call without a custom integration, then checks what changed after each action.</p>
-      <div class="hero-actions">
-        <a class="hero-cta" href="https://api.protocolis.co/login">Try it free</a>
-        <a class="hero-link" href="#menu">See it in action</a>
-        <a class="hero-link" href="#acquisition">License the engine</a>
-      </div>
-    </div>
+    <p class="hero-line">Build agents for your customers or your own team. Protocolis turns unfamiliar websites into actions your agents can call without a separate integration for each site.</p>
   </div>
   <div class="hero-brand">
     <div class="emblem" aria-hidden="true">
@@ -1098,7 +1141,38 @@ html:has(#watch-dialog[open]){overflow:hidden}
     <p class="brand-cap motto motto-cap" aria-hidden="true">A just-in-time compiler for the web.</p>
     <p class="motto desktop-motto">Solid-state browsing</p>
   </div>
-  <a class="hero-scroll" href="#menu" aria-label="Scroll to how it works">scroll &darr;</a>
+  <div class="offer-choices" role="radiogroup" aria-label="Choose how to use Protocolis">
+    <input type="radio" name="commercial-route" id="license" checked aria-controls="evaluate"><label for="license">License the engine</label>
+    <input type="radio" name="commercial-route" id="host" aria-controls="api"><label for="host">Hosted API</label>
+    <input type="radio" name="commercial-route" id="buy" aria-controls="acquire"><label for="buy">Acquisition</label>
+  </div>
+  <section class="offer-detail" id="evaluate">
+    <div class="rail">Enterprise licensing</div>
+    <h2>Test the engine on a workflow you run today.</h2>
+    <p>Run the same task with Protocolis and your current browser tool. Compare time, cost per completed task and false reports of success. Deploy internally or embed the engine in your product.</p>
+    <div class="offer-links">
+      <a class="hero-cta" href="#contact" data-inquiry="Enterprise evaluation" aria-haspopup="dialog">Request an evaluation</a>
+      <a href="/hermes/" target="_blank" rel="noopener">Watch the Hermes comparison ↗</a>
+    </div>
+  </section>
+  <section class="offer-detail" id="api">
+    <div class="rail">Hosted API</div>
+    <h2>Pay $0.10 per completed web task.</h2>
+    <p>Send a task in plain English. We run the browser and return the result. You pay only for finished tasks. New teams get $1 in credit. The hosted API currently works on public pages only.</p>
+    <div class="offer-links">
+      <a class="hero-cta" href="https://api.protocolis.co/login" target="_blank" rel="noopener">Get an API key</a>
+      <a href="/api/" target="_blank" rel="noopener">Read the quick start ↗</a>
+    </div>
+  </section>
+  <section class="offer-detail" id="acquire">
+    <div class="rail">Strategic acquisition</div>
+    <h2>Own the engine behind your agents.</h2>
+    <p>The acquisition includes the engine, credential broker, patent filings, benchmark records and reproduction kit. Review the evidence with the inventor and discuss a technical handover.</p>
+    <div class="offer-links">
+      <a class="hero-cta" href="mailto:vahagn@protocolis.co?subject=Protocolis%20acquisition%20inquiry" data-inquiry="Strategic acquisition" aria-haspopup="dialog">Contact the inventor</a>
+      <a href="/protocolis-overview.pdf" target="_blank" rel="noopener">Read the one-page overview ↗</a>
+    </div>
+  </section>
 </section>
 
 <section class="sec menu-sec" id="menu" aria-labelledby="menu-title">
@@ -1809,7 +1883,7 @@ html:has(#watch-dialog[open]){overflow:hidden}
           <div class="mail">
             <span class="addr" id="addr">vahagn@protocolis.co</span>
             <span class="mail-actions"><button type="button" id="copy" aria-label="Copy email address">Copy</button>
-            <button type="button" class="request-access" id="request-access" aria-haspopup="dialog">Discuss licensing</button></span>
+            <button type="button" class="request-access" id="request-access" data-inquiry="Licensing and evaluation" aria-haspopup="dialog">Discuss licensing</button></span>
           </div>
           <a class="overview-download" href="protocolis-overview.pdf" download="Protocolis-Public-Overview.pdf">Download overview <span>1 page · PDF ↓</span></a>
         </div>
@@ -1828,7 +1902,7 @@ html:has(#watch-dialog[open]){overflow:hidden}
     <h2 id="access-title">Licensing and evaluation</h2>
     <button class="access-close" type="button" aria-label="Close inquiry form">×</button>
   </div>
-  <p class="access-intro" id="access-intro">Ask about licensing, evaluating Protocolis on your workflows or acquiring the engine. Your message goes directly to Vahagn Boudakian.</p>
+  <p class="access-intro" id="access-intro">Your message goes directly to Vahagn Boudakian, the inventor. Please leave out passwords and confidential data.</p>
   <form class="access-form" id="access-form" action="https://api.web3forms.com/submit" method="post">
     <input type="hidden" name="access_key" value="012c8012-e154-44b8-a9db-9953c1ecea01">
     <input type="hidden" name="subject" value="Protocolis — licensing, evaluation or acquisition inquiry">
@@ -1855,7 +1929,7 @@ html:has(#watch-dialog[open]){overflow:hidden}
 <footer>
   <span>protocolis<span class="cursor">_</span> · patents pending</span>
   <p class="fk">First: to the inventor's knowledge and the public systems reviewed.</p>
-  <p class="fk">Protocolis LLC · <a href="terms/">Terms</a> · <a href="privacy/">Privacy</a> · <a href="refunds/">Refunds</a></p>
+  <p class="fk"><a href="paper/">Paper</a> · <a href="api/">API pricing</a> · Protocolis LLC · <a href="terms/">Terms</a> · <a href="privacy/">Privacy</a> · <a href="refunds/">Refunds</a></p>
 </footer>
 
 <script>
@@ -2073,7 +2147,23 @@ window.addEventListener('load',mark);apply();sizeDemo()})();
   var status=document.getElementById('access-status');
   var submit=form.querySelector('[type="submit"]');
   var pending=false;
-  document.getElementById('request-access').addEventListener('click',function(){dialog.showModal()});
+  var title=document.getElementById('access-title');
+  var message=document.getElementById('access-message');
+  var defaultPrompt=message.placeholder;
+  document.querySelectorAll('[data-inquiry]').forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(!dialog.showModal||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();
+      if(!pending){
+        var topic=link.dataset.inquiry;
+        title.textContent=topic;
+        form.elements.namedItem('subject').value='Protocolis — '+topic+' inquiry';
+        message.placeholder=topic==='Strategic acquisition'?'What would you like to review with the inventor?':defaultPrompt;
+        if(status.dataset.state==='success'){status.textContent='';status.dataset.state=''}
+      }
+      dialog.showModal();
+    });
+  });
   dialog.querySelector('.access-close').addEventListener('click',function(){dialog.close()});
   dialog.addEventListener('click',function(event){
     if(event.target!==dialog)return;
