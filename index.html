@@ -966,6 +966,31 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 /* the cards used to sit above "verified" with no rule under them; below the benchmarks they need their own */
 #modes{border-bottom:1px solid var(--rule)!important;padding-bottom:clamp(3rem,6vw,5rem)!important}
 @media (max-width:760px){.menu-lede{font-size:1rem}}
+/*WATCH: compact controls replace existing copy; one dialog, no inline player, no media until a click. */
+.menu-sec .watch-ctl{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;margin:.55rem 0 0;padding:0;border:0;background:none;color:var(--accent);font:500 .74rem/1.25 var(--font-mono);letter-spacing:.01em;text-transform:none;white-space:nowrap;cursor:pointer}
+.menu-sec .watch-ctl:hover{text-decoration:underline;text-underline-offset:.18em}
+.watch-mark{display:inline-block;font-size:.8em;line-height:1;vertical-align:.04em}
+#verify .vr-watch{position:relative}
+#verify .vr-watch .watch-ctl{display:block;width:max-content;max-width:100%;margin:0 0 .5rem;padding:0;border:0;background:none;color:var(--dim);font:.66rem/1.32 var(--font-mono);letter-spacing:.04em;text-transform:none;text-align:left;white-space:nowrap;cursor:pointer}
+#verify .vr-watch .watch-ctl::after{content:"";position:absolute;z-index:1;inset:0}
+#verify .vr-watch .watch-ctl:hover,#verify .vr-watch:hover .watch-ctl{color:var(--accent)}
+#verify .vr-watch:has(.watch-ctl:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+#verify .vr-watch .watch-ctl:focus-visible{outline:none}
+@media (max-width:760px){#verify .vr-watch .watch-ctl{font-size:11px!important;letter-spacing:.04em;line-height:1.27}}
+.watch-dialog{width:min(56rem,calc(100vw - 1.25rem));max-width:calc(100vw - 1.25rem);max-height:calc(100dvh - 1.25rem);margin:auto;padding:.8rem .85rem .9rem;border:1px solid var(--rule);border-top:2px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--fg);overflow:auto}
+.watch-dialog::backdrop{background:rgba(0,0,0,.78)}
+html[data-theme="dark"] .watch-dialog{color-scheme:dark}
+html[data-theme="light"] .watch-dialog{color-scheme:light}
+.watch-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:0 0 .65rem}
+.watch-head h2{margin:0;font-family:var(--font-display);font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:500;line-height:1.2;letter-spacing:.01em}
+.watch-close{flex:none;width:2.25rem;height:2.25rem;margin:0;padding:0;border:0;background:transparent;color:var(--fg-2);font:1.45rem/1 var(--font-body);letter-spacing:0;text-transform:none}
+.watch-close:hover{color:var(--fg);filter:none}
+.watch-dialog video{display:block;width:100%;height:auto;max-height:calc(100dvh - 6rem);background:#000;border-radius:3px}
+.watch-status{margin:.55rem 0 0;color:var(--fg-2);font-size:.85rem;line-height:1.4}
+.watch-status[hidden]{display:none}
+html:has(#watch-dialog[open]){overflow:hidden}
+@media (prefers-reduced-motion:reduce){.watch-dialog,.watch-dialog::backdrop{transition:none;animation:none;scroll-behavior:auto}}
+@media (max-width:760px){.watch-dialog{width:calc(100vw - .75rem);max-width:calc(100vw - .75rem);padding:.65rem}.watch-head{margin-bottom:.5rem}}
 </style>
 <!-- ZeroClick: agentic commerce -->
 <link rel="alternate" type="text/plain"
@@ -1069,7 +1094,8 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
   <div class="menu-wrap">
     <div class="rail">what it is</div>
     <h2>A menu, not a kitchen.</h2>
-    <p class="menu-lede">Other agents are sent into the kitchen: they look at the page, think, act and look again, working out every step on their own. Protocolis hands your agent a menu. It orders by name, and it gets back a receipt: a checked record of what actually happened on the page.</p>
+    <p class="menu-lede">Protocolis gives your agent a menu of actions and a receipt showing what changed.</p>
+    <button type="button" class="watch-ctl" data-watch="restaurant" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch how it works · 47s</button>
   </div>
 </section>
 
@@ -1081,10 +1107,10 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 </div>
 <div class="vr-right">
 <div class="vr-grid">
-<article class="vr-card">
+<article class="vr-card vr-watch">
 <div class="vr-k">Chess.com &middot; an illegal pawn move</div>
 <p class="vr-what">The site refused the pawn move. The board did not change.</p>
-<div class="vr-cap">What each tool reported</div>
+<button type="button" class="watch-ctl" data-watch="chess" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch the test · 24s</button>
 <dl class="vr-rows">
 <div class="vr-row them"><dt>Browser Use, Playwright MCP, Browser Harness</dt><dd>no error</dd></div>
 <div class="vr-row us"><dt>Protocolis</dt><dd><code>moved: false</code></dd></div>
@@ -1760,6 +1786,15 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
   </form>
 </dialog>
 
+<dialog class="watch-dialog" id="watch-dialog" aria-labelledby="watch-title">
+  <div class="watch-head">
+    <h2 id="watch-title">Watch</h2>
+    <button type="button" class="watch-close" aria-label="Close video">×</button>
+  </div>
+  <video id="watch-player" controls playsinline webkit-playsinline preload="none"></video>
+  <p class="watch-status" id="watch-status" role="status" hidden></p>
+</dialog>
+
 <footer>
   <span>protocolis<span class="cursor">_</span> · patents pending</span>
   <p class="fk">First: to the inventor's knowledge and the public systems reviewed.</p>
@@ -2038,6 +2073,76 @@ window.addEventListener('load',mark);apply();sizeDemo()})();
   });
 })();
 
+</script>
+<script>
+(function(){
+  var dialog=document.getElementById('watch-dialog');
+  var player=document.getElementById('watch-player');
+  var title=document.getElementById('watch-title');
+  var status=document.getElementById('watch-status');
+  var closeBtn=dialog&&dialog.querySelector('.watch-close');
+  if(!dialog||!player||!title||!closeBtn)return;
+  var clips={
+    restaurant:{src:'media/restaurant.mp4',title:'Watch how it works',label:'Watch how it works. 47 seconds. Captions are in the picture.'},
+    chess:{src:'media/chess.mp4',title:'Watch the test',label:'Watch the test. 24 seconds. Captions are in the picture.'}
+  };
+  var returnTo=null,scrollY=0;
+  function unload(){
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  }
+  function rememberScroll(){scrollY=window.scrollY}
+  function restoreScroll(){if(window.scrollY!==scrollY)window.scrollTo(0,scrollY)}
+  function open(key,trigger){
+    var clip=clips[key];
+    if(!clip||dialog.open)return;
+    returnTo=trigger||document.activeElement;
+    rememberScroll();
+    title.textContent=clip.title;
+    player.setAttribute('aria-label',clip.label);
+    player.playsInline=true;
+    player.setAttribute('playsinline','');
+    player.preload='none';
+    status.hidden=true;
+    status.textContent='';
+    player.src=clip.src;
+    dialog.showModal();
+    restoreScroll();
+    try{player.focus({preventScroll:true})}catch(e){}
+    restoreScroll();
+    var play=player.play();
+    if(play&&play.catch)play.catch(function(){});
+  }
+  function shut(){if(dialog.open)dialog.close()}
+  dialog.addEventListener('close',function(){
+    unload();
+    restoreScroll();
+    if(returnTo&&returnTo.focus){try{returnTo.focus({preventScroll:true})}catch(e){}}
+    restoreScroll();
+  });
+  player.addEventListener('error',function(){
+    if(!dialog.open||!player.getAttribute('src'))return;
+    status.hidden=false;
+    status.textContent='The video didn’t load. Close this and try again.';
+  });
+  closeBtn.addEventListener('click',shut);
+  dialog.addEventListener('click',function(event){
+    if(event.target!==dialog)return;
+    var box=dialog.getBoundingClientRect();
+    if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)shut();
+  });
+  [].forEach.call(document.querySelectorAll('[data-watch]'),function(btn){
+    btn.addEventListener('click',function(){open(btn.getAttribute('data-watch'),btn)});
+  });
+  [].forEach.call(document.querySelectorAll('.vr-watch'),function(card){
+    card.addEventListener('click',function(event){
+      if(event.target.closest&&event.target.closest('.watch-ctl'))return;
+      var btn=card.querySelector('[data-watch]');
+      if(btn)open(btn.getAttribute('data-watch'),btn);
+    });
+  });
+})();
 </script>
 <!-- rebuild 2026-11-05b -->
 <script>/*VNAV-JS*/(function(){var root=document.getElementById('demo');if(!root)return;var c=root.querySelector('.carousel'),t=c&&c.querySelector('.track'),d=c&&c.querySelector('.cdots');if(!t||!d)return;
