@@ -1146,27 +1146,6 @@ html:has(#watch-dialog[open]){overflow:hidden}
    stay freely scrollable. Keep touch and reduced-motion browsing continuous. */
 @media (min-width:1001px) and (min-height:600px) and (orientation:landscape) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   html{scroll-snap-type:y mandatory}
-  /* Keep the side index still while the two viewport layers pass through focus. */
-  html[data-depth]{scroll-behavior:auto;--leaving:245px;--arriving:-245px}
-  html[data-depth="back"]{--leaving:-245px;--arriving:245px}
-  html[data-depth] .stepper{view-transition-name:section-index}
-  html[data-depth] .top{transition:none}
-  html[data-depth]::view-transition-group(section-index){z-index:1}
-  html[data-depth]::view-transition-old(root),
-  html[data-depth]::view-transition-new(root){mix-blend-mode:normal;transform-origin:center}
-  html[data-depth]::view-transition-old(root){animation:depth-out 305ms cubic-bezier(.4,0,.64,.65) both}
-  html[data-depth]::view-transition-new(root){animation:depth-in 415ms 115ms cubic-bezier(.21,.58,.24,1) both}
-  @keyframes depth-out{
-    0%{transform:perspective(1000px) translateZ(0);filter:blur(0);opacity:1}
-    55%{filter:blur(5px);opacity:.28}
-    100%{transform:perspective(1000px) translateZ(var(--leaving));filter:blur(9px);opacity:0}
-  }
-  @keyframes depth-in{
-    0%{transform:perspective(1000px) translateZ(var(--arriving));filter:blur(8px);opacity:0}
-    100%{transform:perspective(1000px) translateZ(0);filter:blur(0);opacity:1}
-  }
-  /* A second staggered reveal would leave the incoming screen half empty. */
-  :is(#menu,#broker,#range,.demo-screen) .mrv-d{transition:none;transform:none;opacity:1}
   .commercial-hero,#menu,#broker,#range,.demo-screen,.reading{
     scroll-snap-align:start;scroll-snap-stop:always}
   .commercial-hero{scroll-margin-top:var(--masthead)}
@@ -2672,7 +2651,8 @@ var g=document.getElementById('bench-grid');if(g){g.addEventListener('click',fun
 })();
 </script>
 <script>
-/* Desktop section navigation and sticky header. */
+/* Native snap positions also serve keyboard scrolling, anchors and the scrollbar.
+   A short mouse-wheel step can otherwise settle back on the current screen. */
 (function(){
   const topBar=document.querySelector('.top');
   const sections=['.commercial-hero','#menu','#broker','#range','.demo-screen','.reading'].map(s=>document.querySelector(s));
@@ -2686,62 +2666,6 @@ var g=document.getElementById('bench-grid');if(g){g.addEventListener('click',fun
     else if(y<lastY-4)topBar.classList.remove('top-hide');
     lastY=y;
   }
-  // Take the old and new views at their final positions. The document stays
-  // navigable with native anchors, focus, find-in-page and the scrollbar.
-  const root=document.documentElement;
-  let transition=null;
-  function move(next,dir,hash){
-    const jump=()=>{
-      if(hash && location.hash!==hash)location.hash=hash;
-      if(next===sections[0])window.scrollTo({top:0,behavior:'instant'});
-      else next.scrollIntoView({block:dir>0||hash?'start':'end',behavior:'instant'});
-      updateHeader();
-    };
-    if(!document.startViewTransition){jump();return}
-    root.dataset.depth=dir>0?'forward':'back';
-    transition=document.startViewTransition(jump);
-    transition.finished.finally(()=>{
-      delete root.dataset.depth;
-      transition=null;
-    });
-  }
-  function adjacent(dir){
-    if(reading.getBoundingClientRect().top < -1)return;
-    // Leave expanded content and the detailed benchmarks freely scrollable.
-    const current=sections.findIndex((section,i)=>{
-      const box=section.getBoundingClientRect();
-      return dir>0 ? Math.abs(box.bottom-innerHeight)<2 : i>0&&Math.abs(box.top)<2;
-    });
-    if(current>=0)return sections[current+dir];
-  }
-  function navigate(e){
-    if(!active||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.button!==0)return;
-    const link=e.target.closest('a[href^="#"]');
-    if(!link||link.target||link.hasAttribute('download'))return;
-    const target=document.getElementById(link.hash.slice(1));
-    const next=sections.find(s=>s===target||s.contains(target));
-    if(!next)return;
-    if(next===reading){
-      if(reading.getBoundingClientRect().top<=1)return;
-      if(target.id!=='benchmarks'&&!link.closest('.stepper'))return;
-    }
-    const destination=next===reading?target:next;
-    const y=destination.getBoundingClientRect().top;
-    if(Math.abs(y)<2)return;
-    e.preventDefault();
-    if(!transition)move(destination,Math.sign(y),link.hash);
-  }
-  function key(e){
-    if(!active||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||
-       document.querySelector('dialog[open]')||
-       e.target.closest('input,textarea,select,button,summary,video,[contenteditable],.video-details-body,.demo-text'))return;
-    const dir=e.key===' ' ? (e.shiftKey?-1:1) :
-      e.key==='PageDown'||e.key==='ArrowDown'?1:e.key==='PageUp'||e.key==='ArrowUp'?-1:0;
-    if(!dir)return;
-    if(transition){e.preventDefault();return}
-    const next=adjacent(dir);
-    if(next){e.preventDefault();move(next,dir)}
-  }
   function wheel(e){
     if(!e.cancelable||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
        Math.abs(e.deltaX)>=Math.abs(e.deltaY)||document.querySelector('dialog[open]')||
@@ -2752,25 +2676,29 @@ var g=document.getElementById('bench-grid');if(g){g.addEventListener('click',fun
     if(text&&(dir<0 ? text.scrollTop>0 : text.scrollTop+text.clientHeight<text.scrollHeight-1))return;
     if(now-lastWheel>170||distance*dir<0){distance=0;locked=false}
     lastWheel=now;
-    if(locked||transition){e.preventDefault();return}
-    const next=adjacent(dir);
-    if(!next)return;
+    if(locked){e.preventDefault();return}
+    if(reading.getBoundingClientRect().top < -1)return;
+    // Advance only at the edge of a screen. A tall or expanded section scrolls normally inside.
+    const current=sections.findIndex((section,i)=>{
+      const box=section.getBoundingClientRect();
+      return dir>0 ? Math.abs(box.bottom-innerHeight)<2 : i>0&&Math.abs(box.top)<2;
+    });
+    const next=sections[current+dir];
+    if(current<0||!next)return;
     e.preventDefault();
     distance+=dy;
     if(Math.abs(distance)<12)return;
     locked=true;
-    move(next,dir);
+    if(next===sections[0])window.scrollTo({top:0,behavior:'smooth'});
+    else next.scrollIntoView({block:dir>0?'start':'end',behavior:'smooth'});
   }
   function configure(){
     active=getComputedStyle(document.documentElement).scrollSnapType==='y mandatory';
     if(active)window.addEventListener('wheel',wheel,{passive:false});
     else window.removeEventListener('wheel',wheel);
-    if(transition)transition.skipTransition();
     locked=false;distance=0;
     updateHeader();
   }
-  document.addEventListener('click',navigate);
-  document.addEventListener('keydown',key);
   window.addEventListener('scroll',updateHeader,{passive:true});
   window.addEventListener('resize',configure);
   matchMedia('(prefers-reduced-motion:reduce)').addEventListener('change',configure);
