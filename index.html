@@ -959,14 +959,13 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 }
 @media (max-width:359px){.invoice-picker label{font-size:.7rem}}
 </style>
-<style>/*MENU-SEC: the restaurant explanation precedes the verification examples. */
+<style>/*MENU-SEC: at full width the two clips share the blank column beside the menu copy; phones keep a compact dialog. */
 .menu-sec{padding-block:clamp(2.75rem,5vw,4.5rem);border-bottom:0}
-.menu-sec .menu-wrap{max-width:54rem}
+.menu-sec .menu-wrap{max-width:54rem;min-width:0}
 .menu-lede{color:var(--fg-2);font-size:1.12rem;line-height:1.65;margin-top:1.1rem}
 /* the cards used to sit above "verified" with no rule under them; below the benchmarks they need their own */
 #modes{border-bottom:1px solid var(--rule)!important;padding-bottom:clamp(3rem,6vw,5rem)!important}
 @media (max-width:760px){.menu-lede{font-size:1rem}}
-/*WATCH: compact controls replace existing copy; one dialog, no inline player, no media until a click. */
 .menu-sec .watch-ctl{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;margin:.55rem 0 0;padding:0;border:0;background:none;color:var(--accent);font:500 .74rem/1.25 var(--font-mono);letter-spacing:.01em;text-transform:none;white-space:nowrap;cursor:pointer}
 .menu-sec .watch-ctl:hover{text-decoration:underline;text-underline-offset:.18em}
 .watch-mark{display:inline-block;font-size:.8em;line-height:1;vertical-align:.04em}
@@ -977,6 +976,32 @@ body .hero .hero-line{font-size:clamp(.95rem,1.1vw,1.08rem);max-width:42rem}
 #verify .vr-watch:has(.watch-ctl:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
 #verify .vr-watch .watch-ctl:focus-visible{outline:none}
 @media (max-width:760px){#verify .vr-watch .watch-ctl{font-size:11px!important;letter-spacing:.04em;line-height:1.27}}
+.watch-stage{display:none;min-width:0}
+.watch-tabs{display:flex;flex-wrap:wrap;gap:.15rem 1.25rem;margin:0 0 .7rem}
+.watch-tabs button{margin:0;padding:0 0 .4rem;border:0;border-bottom:2px solid transparent;background:none;color:var(--dim);font:500 .72rem/1.25 var(--font-mono);letter-spacing:.04em;text-transform:none;cursor:pointer}
+.watch-tabs button:hover{color:var(--fg)}
+.watch-tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:currentColor}
+.watch-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.watch-frame{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.watch-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.watch-play{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.watch-play-mark{display:grid;place-items:center;width:3.1rem;height:3.1rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.95rem;line-height:1;padding-left:.14rem}
+.watch-play:hover .watch-play-mark,.watch-play:focus-visible .watch-play-mark{filter:brightness(1.12)}
+.watch-play:focus-visible{outline:none}
+.watch-play:focus-visible .watch-play-mark{outline:2px solid var(--accent);outline-offset:3px}
+.watch-play-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.watch-stage.is-playing .watch-play{display:none}
+.watch-stage .watch-status{margin:.55rem 0 0;color:var(--fg-2);font-size:.85rem;line-height:1.4}
+.watch-status[hidden]{display:none}
+@media (min-width:861px){
+  .menu-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+  .menu-sec .menu-wrap{max-width:none}
+  .menu-sec .watch-ctl{display:none}
+  .watch-stage{display:block}
+  #verify .vr-watch .watch-ctl::after{content:none;display:none}
+  #verify .vr-watch:has(.watch-ctl:focus-visible){outline:none}
+  #verify .vr-watch .watch-ctl:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+}
 .watch-dialog{width:min(56rem,calc(100vw - 1.25rem));max-width:calc(100vw - 1.25rem);max-height:calc(100dvh - 1.25rem);margin:auto;padding:.8rem .85rem .9rem;border:1px solid var(--rule);border-top:2px solid var(--accent);border-radius:6px;background:var(--bg);color:var(--fg);overflow:auto}
 .watch-dialog::backdrop{background:rgba(0,0,0,.78)}
 html[data-theme="dark"] .watch-dialog{color-scheme:dark}
@@ -986,10 +1011,9 @@ html[data-theme="light"] .watch-dialog{color-scheme:light}
 .watch-close{flex:none;width:2.25rem;height:2.25rem;margin:0;padding:0;border:0;background:transparent;color:var(--fg-2);font:1.45rem/1 var(--font-body);letter-spacing:0;text-transform:none}
 .watch-close:hover{color:var(--fg);filter:none}
 .watch-dialog video{display:block;width:100%;height:auto;max-height:calc(100dvh - 6rem);background:#000;border-radius:3px}
-.watch-status{margin:.55rem 0 0;color:var(--fg-2);font-size:.85rem;line-height:1.4}
-.watch-status[hidden]{display:none}
+.watch-dialog .watch-status{margin:.55rem 0 0;color:var(--fg-2);font-size:.85rem;line-height:1.4}
 html:has(#watch-dialog[open]){overflow:hidden}
-@media (prefers-reduced-motion:reduce){.watch-dialog,.watch-dialog::backdrop{transition:none;animation:none;scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.watch-dialog,.watch-dialog::backdrop,.watch-play-mark{transition:none;animation:none;scroll-behavior:auto}}
 @media (max-width:760px){.watch-dialog{width:calc(100vw - .75rem);max-width:calc(100vw - .75rem);padding:.65rem}.watch-head{margin-bottom:.5rem}}
 </style>
 <!-- ZeroClick: agentic commerce -->
@@ -1096,6 +1120,20 @@ html:has(#watch-dialog[open]){overflow:hidden}
     <h2>A menu, not a kitchen.</h2>
     <p class="menu-lede">Protocolis gives your agent a menu of actions and a receipt showing what changed.</p>
     <button type="button" class="watch-ctl" data-watch="restaurant" aria-haspopup="dialog" aria-controls="watch-dialog"><span class="watch-mark" aria-hidden="true">▶</span> Watch how it works · 47s</button>
+  </div>
+  <div class="watch-stage" id="watch-stage">
+    <div class="watch-tabs" role="tablist" aria-label="Demonstration clips">
+      <button type="button" role="tab" id="watch-tab-restaurant" aria-controls="watch-inline" aria-selected="true" tabindex="0" data-watch="restaurant">How it works · 47s</button>
+      <button type="button" role="tab" id="watch-tab-chess" aria-controls="watch-inline" aria-selected="false" tabindex="-1" data-watch="chess">Chess.com · 24s</button>
+    </div>
+    <div class="watch-frame">
+      <video id="watch-inline" playsinline webkit-playsinline preload="none"></video>
+      <button type="button" class="watch-play" data-watch-play aria-label="Watch how it works. 47 seconds. Captions are in the picture.">
+        <span class="watch-play-mark" aria-hidden="true">▶</span>
+        <span class="watch-play-label">Watch how it works</span>
+      </button>
+    </div>
+    <p class="watch-status" id="watch-inline-status" role="status" hidden></p>
   </div>
 </section>
 
@@ -2076,25 +2114,88 @@ window.addEventListener('load',mark);apply();sizeDemo()})();
 </script>
 <script>
 (function(){
+  var clips={
+    restaurant:{src:'media/restaurant.mp4',poster:'media/restaurant.jpg',title:'Watch how it works',label:'Watch how it works. 47 seconds. Captions are in the picture.',play:'Watch how it works'},
+    chess:{src:'media/chess.mp4',poster:'media/chess.jpg',title:'Watch the test',label:'Watch the test. 24 seconds. Captions are in the picture.',play:'Watch the test'}
+  };
   var dialog=document.getElementById('watch-dialog');
   var player=document.getElementById('watch-player');
   var title=document.getElementById('watch-title');
   var status=document.getElementById('watch-status');
   var closeBtn=dialog&&dialog.querySelector('.watch-close');
-  if(!dialog||!player||!title||!closeBtn)return;
-  var clips={
-    restaurant:{src:'media/restaurant.mp4',title:'Watch how it works',label:'Watch how it works. 47 seconds. Captions are in the picture.'},
-    chess:{src:'media/chess.mp4',title:'Watch the test',label:'Watch the test. 24 seconds. Captions are in the picture.'}
-  };
+  var stage=document.getElementById('watch-stage');
+  var inline=document.getElementById('watch-inline');
+  var inlineStatus=document.getElementById('watch-inline-status');
+  var playBtn=stage&&stage.querySelector('[data-watch-play]');
+  var playLabel=stage&&stage.querySelector('.watch-play-label');
+  var tabs=stage?stage.querySelectorAll('[role="tab"]'):[];
+  var wideMq=window.matchMedia('(min-width: 861px)');
+  var current='restaurant';
   var returnTo=null,scrollY=0;
-  function unload(){
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
+  if(!dialog||!player||!title||!closeBtn||!stage||!inline||!playBtn||!playLabel)return;
+  function wide(){return wideMq.matches}
+  function reduce(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+  function unload(el){
+    el.pause();
+    el.removeAttribute('src');
+    el.load();
   }
   function rememberScroll(){scrollY=window.scrollY}
   function restoreScroll(){if(window.scrollY!==scrollY)window.scrollTo(0,scrollY)}
-  function open(key,trigger){
+  function select(key){
+    var clip=clips[key];
+    if(!clip)return;
+    current=key;
+    [].forEach.call(tabs,function(tab){
+      var on=tab.getAttribute('data-watch')===key;
+      tab.setAttribute('aria-selected',on?'true':'false');
+      tab.tabIndex=on?0:-1;
+    });
+    playLabel.textContent=clip.play;
+    playBtn.setAttribute('aria-label',clip.label);
+    inline.setAttribute('aria-label',clip.label);
+    if(wide()) inline.setAttribute('poster',clip.poster);
+    else inline.removeAttribute('poster');
+  }
+  function stopInline(){
+    stage.classList.remove('is-playing');
+    inline.controls=false;
+    unload(inline);
+    if(inlineStatus){inlineStatus.hidden=true;inlineStatus.textContent=''}
+  }
+  function playInline(key){
+    var clip=clips[key];
+    if(!clip)return;
+    var switching=inline.getAttribute('src')!==clip.src;
+    select(key);
+    if(inlineStatus){inlineStatus.hidden=true;inlineStatus.textContent=''}
+    inline.playsInline=true;
+    inline.setAttribute('playsinline','');
+    if(switching||!inline.getAttribute('src')){
+      inline.pause();
+      inline.src=clip.src;
+    }
+    inline.controls=true;
+    stage.classList.add('is-playing');
+    var play=inline.play();
+    if(play&&play.catch)play.catch(function(){});
+  }
+  function showInline(key){
+    var clip=clips[key];
+    if(!clip)return;
+    if(current!==key||inline.getAttribute('src')) stopInline();
+    select(key);
+  }
+  function syncWide(){
+    if(wide()){
+      if(dialog.open)dialog.close();
+      select(current);
+    }else{
+      stopInline();
+      inline.removeAttribute('poster');
+    }
+  }
+  function openDialog(key,trigger){
     var clip=clips[key];
     if(!clip||dialog.open)return;
     returnTo=trigger||document.activeElement;
@@ -2114,9 +2215,23 @@ window.addEventListener('load',mark);apply();sizeDemo()})();
     var play=player.play();
     if(play&&play.catch)play.catch(function(){});
   }
+  function open(key,trigger){
+    if(wide()){
+      playInline(key);
+      if(stage.scrollIntoView){
+        var box=stage.getBoundingClientRect();
+        if(box.top<8||box.bottom>innerHeight-8){
+          stage.scrollIntoView({block:'nearest',behavior:reduce()?'auto':'smooth'});
+        }
+      }
+      try{playBtn.focus({preventScroll:true})}catch(e){}
+      return;
+    }
+    openDialog(key,trigger);
+  }
   function shut(){if(dialog.open)dialog.close()}
   dialog.addEventListener('close',function(){
-    unload();
+    unload(player);
     restoreScroll();
     if(returnTo&&returnTo.focus){try{returnTo.focus({preventScroll:true})}catch(e){}}
     restoreScroll();
@@ -2126,22 +2241,44 @@ window.addEventListener('load',mark);apply();sizeDemo()})();
     status.hidden=false;
     status.textContent='The video didn’t load. Close this and try again.';
   });
+  inline.addEventListener('error',function(){
+    if(!inline.getAttribute('src'))return;
+    stage.classList.remove('is-playing');
+    inline.controls=false;
+    if(inlineStatus){inlineStatus.hidden=false;inlineStatus.textContent='The video didn’t load. Try again.';}
+  });
+  inline.addEventListener('ended',function(){
+    stage.classList.remove('is-playing');
+    inline.controls=false;
+  });
   closeBtn.addEventListener('click',shut);
   dialog.addEventListener('click',function(event){
     if(event.target!==dialog)return;
     var box=dialog.getBoundingClientRect();
     if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)shut();
   });
-  [].forEach.call(document.querySelectorAll('[data-watch]'),function(btn){
+  playBtn.addEventListener('click',function(){playInline(current)});
+  [].forEach.call(tabs,function(tab){
+    tab.addEventListener('click',function(){
+      var key=tab.getAttribute('data-watch');
+      if(stage.classList.contains('is-playing')) playInline(key);
+      else showInline(key);
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.watch-ctl[data-watch]'),function(btn){
     btn.addEventListener('click',function(){open(btn.getAttribute('data-watch'),btn)});
   });
   [].forEach.call(document.querySelectorAll('.vr-watch'),function(card){
     card.addEventListener('click',function(event){
+      if(wide())return;
       if(event.target.closest&&event.target.closest('.watch-ctl'))return;
       var btn=card.querySelector('[data-watch]');
       if(btn)open(btn.getAttribute('data-watch'),btn);
     });
   });
+  if(wideMq.addEventListener) wideMq.addEventListener('change',syncWide);
+  else if(wideMq.addListener) wideMq.addListener(syncWide);
+  syncWide();
 })();
 </script>
 <!-- rebuild 2026-11-05b -->
