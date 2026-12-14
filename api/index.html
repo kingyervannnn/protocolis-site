@@ -2,10 +2,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>API pricing | Protocolis</title>
-<meta name="description" content="Send a web task in plain words, get back the result, checked on the page itself. $0.10 for a finished task; a task that does not finish costs nothing. Teams, keys and limits explained.">
+<meta name="description" content="Send a web task in plain words, see the result and whether the page confirmed it. $0.10 for a finished task; a task that does not finish costs nothing. Teams, keys and limits explained.">
 <link rel="canonical" href="https://protocolis.co/api/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Protocolis"><meta property="og:url" content="https://protocolis.co/api/">
-<meta property="og:title" content="Protocolis API pricing"><meta property="og:description" content="Send a web task in plain words, get back the result, checked on the page itself. $0.10 for a finished task; a task that does not finish costs nothing.">
+<meta property="og:title" content="Protocolis API pricing"><meta property="og:description" content="Send a web task in plain words, see the result and whether the page confirmed it. $0.10 for a finished task; a task that does not finish costs nothing.">
 <meta property="og:image" content="https://protocolis.co/media/og-card-v2.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../glyph.svg">
 <style>
@@ -269,15 +269,18 @@ footer { max-width: none; margin: 0; }
 <div>
 <h1>Get a key. Send your first task.</h1>
 <p class="tagline">Send a web task. Pay when it finishes.</p>
-<p class="lead">One request carries a task in plain words. Protocolis opens the site, does the work, reads the page back to check the result, and returns the answer.</p>
+<p class="lead">One request carries a task in plain words. The reply tells you what the agent found, whether the page confirmed the answer and what you paid.</p>
 <div class="actions"><a class="btn primary" href="https://api.protocolis.co/login">Get a key</a></div>
 
 <h2 id="pricing">Pricing</h2>
 <div class="price">
-<div><strong>$0.10</strong>for a finished task</div>
+<div><strong>$0.10</strong>for a finished base task</div>
 <div><strong>$0.00</strong>for a task that does not finish</div>
 <div><strong>$1.00</strong>of free credit for every new team, once</div>
 </div>
+<p id="verification-billing"><strong>Can I be charged for an unconfirmed answer?</strong> Yes. By default, a base task that returns <code>done</code> with an answer can cost $0.10 even when <code>verified</code> is <code>false</code> or <code>null</code>. If the engine establishes that it never reached a page, the charge is $0. Check <code>chargedUsd</code> on the receipt.</p>
+<p><strong>Only want a confirmed answer?</strong> Add <a href="#require-verification"><code>"requireVerification": true</code></a>. If the page cannot confirm the answer, we withhold it and charge $0.</p>
+<p><strong>What if it times out?</strong> An API outcome of <code>timeout</code> costs $0. “Unconfirmed” in the <a href="../#invoice-example">invoice example</a> means the portal showed no receipt. It is not an API outcome. If your client stopped waiting, the task may still finish. <a href="#retries">Retry with the same key</a> to recover the result.</p>
 <p>There is no subscription, no charge for browser time and no charge per step. To add credit, an admin pays by card in the app, under Billing: $10 to $1,000 a purchase, handled by Stripe. Unused credit can be refunded within 30 days of buying it (<a href="../refunds/">refund policy</a>).</p>
 </div>
 <section class="quick-start" aria-labelledby="quick-start">
@@ -350,15 +353,32 @@ Content-Type: application/json</pre>
 <thead><tr><th>Field</th><th>Required</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>task</code></td><td>Yes</td><td>What to do, in plain words. Up to 8,000 bytes.</td></tr>
+<tr><td><code>requireVerification</code></td><td>No</td><td>Boolean. Defaults to <code>false</code>. Set to <code>true</code> to require a page-confirmed answer. See the <a href="#require-verification">pricing check</a>.</td></tr>
 <tr><td><code>url</code></td><td>No</td><td>Where to start. An <code>https</code> address. Give one whenever you know it.</td></tr>
 </tbody>
 </table>
 <p>Optional header: <code>Idempotency-Key</code>, a value you choose for this request (1 to 128 letters, digits, <code>_</code> <code>.</code> <code>:</code> <code>-</code>). It makes a retry safe: see <a href="#retries">Retries</a>.</p>
+<h3 id="require-verification">Check a price after a deploy</h3>
+<pre>{
+  "task": "What is the monthly price of the Pro plan?",
+  "url": "https://example.com/pricing",
+  "requireVerification": true
+}</pre>
+<p>Replace the example URL with your pricing page. A confirmed answer costs the usual task price ($0.10 on the base tier). If the engine finishes with an answer it cannot confirm, the receipt includes the following fields.</p>
+<pre>{
+  "outcome": "handback",
+  "stopReason": "verification_required",
+  "answer": null,
+  "verified": false,
+  "chargedUsd": 0
+}</pre>
+<p><code>verified</code> can also be <code>null</code> if no check ran. This option changes which answers you accept. It does not run the task again or undo a click. Check the site before repeating an action. A confirmed answer may say that the site rejected your request.</p>
+<p>The usual credit reservation and unfinished-task limits apply. When retrying, keep the same flag and <code>Idempotency-Key</code>. Switching verification requirements with the same key returns HTTP 422.</p>
 <h3>The reply</h3>
 <table>
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><code>outcome</code></td><td><code>done</code>, <code>failed</code>, <code>handback</code> (the engine stopped without an answer), <code>cancelled</code> or <code>timeout</code>. <code>stopReason</code> says why.</td></tr>
+<tr><td><code>outcome</code></td><td><code>done</code>, <code>failed</code>, <code>handback</code> (the engine stopped without an answer), <code>cancelled</code>, <code>timeout</code> or <code>lost</code>. <code>stopReason</code> says why.</td></tr>
 <tr><td><code>answer</code></td><td>The result as text, or <code>null</code>.</td></tr>
 <tr><td><code>verified</code></td><td><code>true</code>: the engine checked the answer against the page and the page confirmed it. <code>false</code>: not confirmed on the page (not checked there, or the check did not confirm it); it does not say the answer is wrong. <code>null</code>: no check ran.</td></tr>
 <tr><td><code>elapsedMs</code></td><td>How long the task took.</td></tr>
@@ -367,7 +387,9 @@ Content-Type: application/json</pre>
 <tr><td><code>steps</code></td><td>What the engine did, in order. Each step has its <code>sequence</code> number, its <code>kind</code> (<code>navigate</code>, <code>observe</code>, <code>read</code>, <code>find</code>, <code>click</code>, <code>fill</code>, <code>press</code>, <code>scroll</code>, <code>wait</code>, <code>verify</code>, <code>finish</code>, <code>handback</code>, <code>model</code> or <code>unknown</code>) and <code>elapsedMs</code>, the time since the engine took the task. What a step typed or read is not included. <code>null</code> when the service could not record the steps.</td></tr>
 <tr><td><code>taskId</code></td><td>The task's number. Use it to fetch the answer again, and quote it if you write to us about a task. Also sent as the <code>protocolis-task-id</code> response header.</td></tr>
 <tr><td><code>replayed</code></td><td><code>true</code> only when this reply is the saved answer to an earlier request with the same <code>Idempotency-Key</code>.</td></tr>
-<tr><td><code>chargedUsd</code></td><td><code>0.1</code> when the outcome is <code>done</code> with an answer; otherwise <code>0</code>.</td></tr>
+<tr><td><code>answerChecked</code></td><td>When present, describes how much of the answer the engine checked. Read it alongside <code>verified</code>.</td></tr>
+<tr><td><code>answerDetails</code></td><td>Optional list of supporting page details. The <code>verified</code> flag covers only the answer, excluding these details.</td></tr>
+<tr><td><code>chargedUsd</code></td><td>The actual charge in dollars for this task. An unfinished task costs $0. A replay shows the original amount without a second charge. See <a href="#verification-billing">billing and verification</a>.</td></tr>
 </tbody>
 </table>
 <h3 id="stop-reasons">Why a task stopped</h3>
@@ -378,6 +400,7 @@ Content-Type: application/json</pre>
 <tr><td><code>time_limit</code></td><td>The task ran out of time (110 seconds by default, 220 at most).</td></tr>
 <tr><td><code>limit_reached</code></td><td>The task stopped at one of its limits: steps, time, or too many steps without progress. The engine did not say which.</td></tr>
 <tr><td><code>spending_limit</code></td><td>The task reached the most we spend on AI models for one task.</td></tr>
+<tr><td><code>verification_required</code></td><td>You requested a confirmed answer and the engine could not provide one. No charge.</td></tr>
 <tr><td><code>gave_up</code></td><td>The engine stopped without an answer it would stand behind.</td></tr>
 <tr><td><code>blocked</code></td><td>The site showed a check or block page that did not clear.</td></tr>
 <tr><td><code>page_unreadable</code></td><td>The page could not be read.</td></tr>
