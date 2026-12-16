@@ -1066,14 +1066,10 @@ body .top{min-height:var(--masthead)}
 @media (max-width:359px){.invoice-picker label{font-size:.7rem}}
 </style>
 <style>
-/* Keep the heading and its supporting line sized to the same column. */
+/* Fit the longest of the three headline lines beside the emblem. */
 .hero-claim{container-type:inline-size;min-width:0}
-.commercial-hero .hero-claim h1,.hero-claim .hero-kicker{
-  font:500 min(7.35cqi,6.25svh,3.8rem)/1.08 var(--font-display);letter-spacing:.01em}
-@media(max-width:999px),(max-height:580px){
-  .commercial-hero .hero-claim h1,.hero-claim .hero-kicker{font-size:min(7.35cqi,3.25rem)}
-}
-.hero-kicker{margin-top:.28em}
+.commercial-hero .hero-claim h1{
+  font:500 min(6.38cqi,3.8rem)/1.15 var(--font-display);letter-spacing:.005em}
 </style>
 <style>
 /* One explanation and player, followed by three examples on the same column grid. */
@@ -1301,10 +1297,9 @@ html:has(#watch-dialog[open]){overflow:hidden}
 <section class="hero commercial-hero" id="overview">
   <div class="hero-main">
     <div class="hero-claim">
-      <h1>A just-in-time<br> first-contact<br> web compiler.</h1>
-      <p class="hero-kicker">Checks the result,<br> not the click.</p>
+      <h1>A just-in-time, first-contact<br> web compiler that checks<br> the result, not the click.</h1>
     </div>
-    <p class="hero-line">Build agents for your customers or your own team. Protocolis turns unfamiliar websites into actions your agents can call without a separate integration for each site.</p>
+    <p class="hero-line">Protocolis lets agents use unfamiliar websites without a separate integration for each one.</p>
   </div>
   <div class="hero-brand">
     <div class="emblem" aria-hidden="true">
