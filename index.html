@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="A just-in-time first-contact web compiler. Checks the result, not the click.">
 <meta name="twitter:description" content="3.4× faster per completed task than Browser Use with the same model. Evaluate Protocolis for your product, run public web tasks through the API or discuss acquisition.">
 <meta name="twitter:image" content="https://protocolis.co/media/og-card-v2.jpg">
-<link rel="icon" type="image/svg+xml" href="glyph.svg">
+<link rel="icon" type="image/svg+xml" href="media/clean-glyph.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -85,7 +85,8 @@ a.chip.patent-status:hover,a.chip.patent-status:focus-visible{background:rgb(236
 .chip.customers:hover,a.chip.customers:focus-visible{background:rgb(236,232,223);border-color:rgb(236,232,223);color:var(--bg)}
 .hero-brand{width:100%;max-width:30rem;justify-self:center}
 .emblem{position:relative;width:100%;max-width:30rem;aspect-ratio:1;margin-inline:auto;display:block;overflow:hidden}
-.emblem-still{display:block;width:100%;height:100%;position:relative;z-index:1}
+.emblem-still{display:block;width:100%;height:100%;object-fit:contain;transform:scale(.73);position:relative;z-index:1}
+@media(max-width:760px){.emblem-still{transform:scale(.86)}}
 
 
 
@@ -1303,7 +1304,7 @@ html:has(#watch-dialog[open]){overflow:hidden}
   </div>
   <div class="hero-brand">
     <div class="emblem" aria-hidden="true">
-      <img class="emblem-still" src="logo.svg" alt="" width="1254" height="1254">
+      <img class="emblem-still" src="media/clean-glyph.svg" alt="" width="587" height="927">
     </div>
     <p class="brand-cap motto motto-cap" aria-hidden="true">A just-in-time first-contact web compiler.</p>
     <p class="motto desktop-motto">Solid-state browsing</p>
