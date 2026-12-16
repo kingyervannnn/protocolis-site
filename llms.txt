@@ -8,13 +8,13 @@ API pricing: https://protocolis.co/api/
 
 ## Install the local engine
 
-Requires Node.js 24 or later. Install Protocolis 1.0.0 from the [GitHub release](https://github.com/protocolis-labs/engine/releases/tag/v1.0.0).
+Requires Node.js 24 or later. Install the [Protocolis CLI from npm](https://www.npmjs.com/package/@protocolis/engine).
 
 ```sh
-npm install -g https://github.com/protocolis-labs/engine/releases/download/v1.0.0/protocolis-engine-1.0.0.tgz
+npm install -g @protocolis/engine
 ```
 
-Check the version with `apc --version`. Review the [license](https://github.com/protocolis-labs/engine/blob/v1.0.0/LICENSE) and [CLI terms](https://github.com/protocolis-labs/engine/blob/v1.0.0/TERMS.md) before use. An authorized person can accept them interactively with `apc --accept-terms`.
+Check the version with `apc --version`. An authorized person can review and accept the license and CLI terms interactively with `apc --accept-terms`. The npm package installs the engine. See the [setup guide](https://github.com/protocolis-labs/engine/releases/latest) for model downloads, document scanning and the alternative package with models included.
 
 ## Agentic commerce
 
