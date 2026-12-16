@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Protocolis</title>
+<meta name="description" content="Two experiments at Protocolis explore acting on unfamiliar websites without a browser and preparing actions as a model streams its response.">
+<link rel="canonical" href="https://protocolis.co/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Protocolis">
+<meta property="og:url" content="https://protocolis.co/research/">
+<meta property="og:title" content="Research at Protocolis">
+<meta property="og:description" content="Can an agent use an unfamiliar website without opening a browser? Can it prepare an action before the model finishes writing?">
+<link rel="icon" type="image/svg+xml" href="/glyph.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<script>
+document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark';
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --fg: #ece8df;
+  --fg-2: #c3beb2;
+  --rule: rgba(236,232,223,.16);
+  --accent: #c9a061;
+  --display: "Cinzel", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding: 0 clamp(16px,5vw,96px);
+  font: 400 1.0625rem/1.6 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+a { color: inherit; text-underline-offset: .25em }
+a:hover, a:focus-visible, [aria-current] { color: var(--accent) }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+header, nav, footer { display: flex; align-items: center; gap: 1.6rem }
+header, footer { justify-content: space-between; flex-wrap: wrap; padding: 1.15rem 0 }
+header { min-height: 4.5rem; border-bottom: 1px solid var(--rule) }
+header a { text-decoration: none }
+.brand { font: 600 1.25rem/1 system-ui, sans-serif; letter-spacing: .14em }
+nav, footer { font: .8rem/1.6 var(--mono); letter-spacing: .04em; color: var(--fg-2) }
+main, footer { max-width: 78rem; margin: auto }
+.intro, section {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: start;
+  gap: 5vw;
+  border-bottom: 1px solid var(--rule);
+  padding-block: clamp(2.35rem,4vw,4.25rem);
+}
+.intro { align-items: center }
+h1, h2, h3, p { margin: 0; text-wrap: pretty }
+h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.16; text-wrap: balance }
+h1 { font-size: clamp(2.45rem,5.2vw,4.7rem) }
+h2 { font-size: clamp(1.55rem,2.65vw,2.6rem) }
+h2::before {
+  content: attr(data-number);
+  display: block;
+  width: 4.6rem;
+  margin-bottom: 1.1rem;
+  padding-top: .55rem;
+  border-top: 2px solid;
+  font: 500 .8rem/1.2 var(--mono);
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+p { max-width: 62ch; color: var(--fg-2) }
+p + p, h3 + p { margin-top: 1rem }
+h3 { font: 500 clamp(1.28rem,1.7vw,1.6rem)/1.35 "Instrument Sans", Arial, sans-serif; text-wrap: balance }
+.status { color: var(--accent); font: 500 .78rem/1.5 var(--mono); letter-spacing: .13em; text-transform: uppercase; margin-bottom: .45rem }
+footer { padding-block: 1.7rem 2.5rem; gap: .8rem 2rem }
+@media (max-width: 760px) {
+  header, nav { gap: 1rem }
+  .brand { font-size: .98rem }
+  .intro, section { grid-template-columns: 1fr; gap: 1.25rem; padding-block: 2rem }
+  h2::before { margin-bottom: .8rem }
+  body { font-size: 1rem }
+}
+@media (max-width: 530px) {
+  header { min-height: 3.75rem }
+  nav { gap: .85rem; font-size: .75rem }
+  nav a[href^="/#"] { display: none }
+  .brand { font-size: .88rem; letter-spacing: .1em }
+}
+</style>
+<link rel="stylesheet" href="/theme-light.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/" aria-label="Protocolis home">PROTOCOLIS</a>
+  <nav aria-label="Sections">
+    <a href="/#menu">How it works</a>
+    <a href="/#benchmarks">Benchmarks</a>
+    <a href="/paper/">Paper</a>
+    <a href="/research/" aria-current="page">Research</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>Research</h1>
+    <div>
+      <div class="status">Experimental work</div>
+      <p>Both projects are in development. Neither is part of the <a href="https://github.com/protocolis-labs/engine">current release</a>.</p>
+    </div>
+  </div>
+  <section id="browserless" aria-labelledby="browserless-title">
+    <h2 id="browserless-title" data-number="01">Browserless execution</h2>
+    <div>
+      <h3>Can an agent use a website it’s never seen without opening a browser?</h3>
+      <p>On first contact with a site, Protocolis uses a browser to discover available actions. We’re testing whether it can discover those actions, carry them out and verify the results directly from the site’s responses, without a browser or a prior map.</p>
+      <p>In one experiment, we gave the prototype an unfamiliar test store. It found the stock filter, applied a price limit and sorted the products across three pages. When we denied access to the second page, it stopped instead of presenting a partial list as complete.</p>
+    </div>
+  </section>
+  <section id="streaming" aria-labelledby="streaming-title">
+    <h2 id="streaming-title" data-number="02">Streaming execution</h2>
+    <div>
+      <h3>How much work can an agent do while the model is still writing?</h3>
+      <p>Suppose a model starts sending an instruction to add a jacket to your cart. The engine could begin preparing that action while the rest of the instruction arrives. But what if the model changes course?</p>
+      <p>In a controlled test, two responses began with the same command. One ended in a refusal. We’re measuring whether early preparation saves time when the engine waits for the full instruction before acting and still verifies the result.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="/">← Back to Protocolis</a>
+  <a href="/paper/">Read the paper</a>
+  <a href="mailto:vahagn@protocolis.co?subject=Protocolis%20research">Discuss the research ↗</a>
+</footer>
+</body>
+</html>

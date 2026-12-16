@@ -979,11 +979,19 @@ body .top{min-height:var(--masthead)}
   .offer-choices label{font-size:clamp(.72rem,3.45vw,.98rem)}
   .offer-links{font-size:.875rem}
 }
+.top .bench-short{display:none}
+@media(min-width:761px) and (max-width:860px){
+  body .top nav{gap:1rem}
+}
+@media(max-width:495px){
+  .top .bench-long{display:none}
+  .top .bench-short{display:inline}
+}
 @media(max-width:575px){
   body .top nav a[href="#menu"]{display:none}
   body .top nav a:not(.nav-cta){font-size:clamp(.63rem,2.85vw,.8rem);padding-inline:1px}
 }
-@media(max-width:399px){
+@media(max-width:439px){
   body .top{gap:4px}
   body .top .brand{font-size:.8rem;letter-spacing:.1em}
   body .top nav{gap:5px}
@@ -991,7 +999,8 @@ body .top{min-height:var(--masthead)}
 }
 @media(max-width:359px){
   body .top .brand{font-size:.74rem;letter-spacing:.06em}
-  body .top nav a:not(.nav-cta){letter-spacing:0}
+  body .top nav a:not(.nav-cta){letter-spacing:0;padding-inline:0}
+  body .top nav .nav-cta{padding-inline:4px;letter-spacing:0;text-transform:none}
 }
 @media(max-height:840px){
   .commercial-hero{padding-top:.85rem}
@@ -1282,8 +1291,9 @@ html:has(#watch-dialog[open]){overflow:hidden}
   <a class="brand" href="/" aria-label="Protocolis home">PROTOCOLIS</a>
   <nav aria-label="Sections">
     <a href="#menu">How it works</a>
-    <a href="#benchmarks">Benchmarks</a>
+    <a href="#benchmarks" aria-label="Benchmark results"><span class="bench-long">Benchmarks</span><span class="bench-short">Results</span></a>
     <a href="paper/">Paper</a>
+    <a href="research/">Research</a>
     <a class="nav-cta" href="https://api.protocolis.co/login">Sign in</a>
   </nav>
 </header>

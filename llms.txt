@@ -85,6 +85,7 @@ Protocolis is offered as a hosted API. One request carries a web task in plain w
 
 ## Materials and contact
 
+- [Experimental research](https://protocolis.co/research/) covers browserless execution on first contact and streaming execution. Both are outside the current release.
 - [Public overview PDF](https://protocolis.co/protocolis-overview.pdf): a one-page introduction covering architecture, modes, commercial status and the acquisition offer.
 - The more detailed five-page executive summary is available on request.
 - Detailed measurement records and the reproduction kit are available under NDA.
