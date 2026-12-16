@@ -941,10 +941,37 @@ body .top{min-height:var(--masthead)}
 .offer-links a{text-underline-offset:.25rem}
 .offer-links .hero-cta{font:600 .95rem/1.3 var(--font-body);text-transform:none;letter-spacing:normal}
 .offer-links a:not(.hero-cta):hover{color:var(--accent)}
+/* The installation command belongs to the page, independent of the selected offer. */
+.engine-install{grid-column:1/-1;min-width:0;margin-top:1rem}
+.install-heading,.install-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.install-heading .rail{color:var(--accent);margin:0;font-weight:500}
+.install-heading a,.install-meta{font:400 .8rem/1.5 var(--font-body);color:var(--fg-2)}
+.engine-install a{text-underline-offset:.2em}
+.engine-install a:hover{color:var(--accent)}
+.install-line{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 .4rem;padding:.25rem .3rem .25rem .85rem;
+  background:var(--bg);border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);border-radius:6px}
+.install-line code{flex:1;min-width:0;overflow-wrap:anywhere;user-select:all;padding-block:.4rem;
+  font:400 clamp(.75rem,.93vw,.9rem)/1.55 var(--font-mono);color:var(--fg)}
+.install-line button{flex:none;width:44px;height:44px;border:0;border-radius:4px;background:var(--accent-wash);color:var(--accent);cursor:pointer}
+.install-line button:hover,.install-line button:focus-visible{background:var(--accent);color:var(--accent-ink)}
+.install-line svg{display:block;margin:auto}
+.install-meta [role=status]{color:var(--fg)}
+.engine-install :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@supports selector(:has(*)){
+  @media(min-width:761px){
+    .commercial-hero::before{content:"";grid-area:3/1/4/-1;align-self:stretch;
+      margin-inline:calc(-1 * max(var(--gut),env(safe-area-inset-left,0px))) calc(-1 * max(var(--gut),env(safe-area-inset-right,0px)));
+      border-top:1px solid var(--rule);background:linear-gradient(to bottom,color-mix(in srgb,var(--bg-2) 78%,transparent),transparent)}
+    .commercial-hero .offer-detail{grid-column:1;margin-inline:0;padding-inline:0;background:none;border-color:transparent}
+    .engine-install{grid-area:3/2;align-self:center;margin:0;padding-block:1rem}
+  }
+}
 @media(max-width:760px){
   :root{--masthead:3.875rem}
-  .commercial-hero{grid-template-columns:minmax(0,3fr) minmax(0,1fr);grid-template-rows:auto auto max-content auto;gap:0 2vw}
-  .offer-detail{grid-row:4}
+  .commercial-hero{grid-template-columns:minmax(0,3fr) minmax(0,1fr);grid-template-rows:auto auto max-content max-content auto;gap:0 2vw}
+  .offer-detail{grid-row:5}
+  .engine-install{margin-top:.8rem}
+  .install-line{margin:.3rem 0;padding-block:0}
   .commercial-hero .hero-main{display:contents}
   .commercial-hero .hero-brand{grid-area:1/2}
   .commercial-hero .hero-line{grid-column:1/-1;margin-top:1.2rem;text-wrap:pretty!important}
@@ -1276,6 +1303,21 @@ html:has(#watch-dialog[open]){overflow:hidden}
     <p class="brand-cap motto motto-cap" aria-hidden="true">A just-in-time first-contact web compiler.</p>
     <p class="motto desktop-motto">Solid-state browsing</p>
   </div>
+  <aside class="engine-install" id="install" aria-label="Install Protocolis locally">
+    <div class="install-heading">
+      <h2 class="rail">Install locally</h2>
+      <a href="https://github.com/protocolis-labs/engine">GitHub ↗</a>
+    </div>
+    <div class="install-line">
+      <code id="install-command">npm install -g https://github.com/<wbr>protocolis-labs/<wbr>engine/<wbr>releases/<wbr>download/<wbr>v1.0.0/<wbr>protocolis-engine-1.0.0.tgz</code>
+      <button type="button" id="copy-install" aria-label="Copy install command" title="Copy install command" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+          <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>
+        </svg>
+      </button>
+    </div>
+    <div class="install-meta"><span>Node.js 24+</span><span id="install-status" role="status"></span></div>
+  </aside>
   <div class="offer-choices" role="radiogroup" aria-label="Choose how to use Protocolis">
     <input type="radio" name="commercial-route" id="license" checked aria-controls="evaluate"><label for="license">License the engine</label>
     <input type="radio" name="commercial-route" id="host" aria-controls="api"><label for="host">Hosted API</label>
@@ -2088,6 +2130,29 @@ html:has(#watch-dialog[open]){overflow:hidden}
     function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)}
     function sel(){var r=document.createRange();r.selectNodeContents(a);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,sel)}else{sel()}
+  });
+})();
+
+(function(){
+  const button=document.getElementById('copy-install');
+  const command=document.getElementById('install-command');
+  const status=document.getElementById('install-status');
+  let reset;
+  button.hidden=false;
+  button.addEventListener('click',async function(){
+    clearTimeout(reset);
+    try{
+      await navigator.clipboard.writeText(command.textContent.trim());
+      status.textContent='Copied';
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(command);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent='Selected for manual copy';
+    }
+    reset=setTimeout(()=>{status.textContent=''},2500);
   });
 })();
 
